@@ -1,0 +1,16 @@
+# AGENTS.md
+
+This repository contains the CognitiveOS extraction engine.
+
+## For AI Coding Agents
+
+- Prefer reading `SKILL.md` for the full pipeline.
+- Always respect the orthogonality lock and word budgets when modifying modules.
+- When suggesting changes, emit them as git diffs targeting a single module.
+- Keep always-on files under 400 words.
+
+## Quick Commands
+
+No build step. This is a pure Markdown skill + documentation repo.
+
+To test: load `SKILL.md` into an agent and invoke a mode.
