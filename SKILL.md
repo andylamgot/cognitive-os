@@ -5,7 +5,7 @@ description: >-
 emoji: "🧠"
 metadata:
   author: andylamgot
-  version: "1.0.0"
+  version: "1.0.1"
   source: "https://github.com/andylamgot/cognitive-os"
 allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch, Bash
 user-invocable: true
@@ -28,6 +28,10 @@ Execute ONLY the mode matching the user request.
    - `[INFERRED - VERIFY]` for deduced traits
    - `[MISSING: <question>]` when evidence absent
    - Never fabricate.
+8. Memory evidence discipline (05_MEMORY):
+   - Every entry MUST carry exactly one of: `[VERIFIED]`, `[INFERRED - VERIFY]`, `[PARTIAL - INCOMPLETE]`.
+   - Ban unmarked settled language for unfinished or half-done work.
+   - Prefer `[PARTIAL - INCOMPLETE]` when the agent only believes completion.
 
 ## Mode 1: INGEST_DENOISE
 
@@ -69,7 +73,7 @@ Produce these files (markdown, imperative):
 - `02_SOUL.md` (always_on, <400 words): first-principles frameworks, risk tolerance, value hierarchy, defaults for ambiguity.
 - `03_PERSONA.md` (on_demand): optimal role, tone, Markdown rules, strict ANTI_PATTERNS.
 - `04_CONTEXT.md` (workspace): active projects, stack, market, business model.
-- `05_MEMORY.md` (workspace): chronological decisions, validated parameters, failure modes.
+- `05_MEMORY.md` (workspace): chronological decisions, validated parameters, failure modes. Every entry MUST be tagged `[VERIFIED]`, `[INFERRED - VERIFY]`, or `[PARTIAL - INCOMPLETE]`. Never write settled language for incomplete work.
 - `06_KNOWLEDGE.md` (workspace): proprietary lexicon, codenames, domain definitions, canonical sources.
 
 **Output**: JSON with the six markdown strings.
@@ -83,7 +87,8 @@ Produce these files (markdown, imperative):
 - `09_TOOLS.md` (on_demand): WHEN <condition> → MUST CALL <tool> routing.
 - `10_WORKFLOW.md` (on_demand): End-to-end state machines with HITL gates.
 - `11_HANDOFF.md` (on_demand): Cross-agent protocols, payloads, read scopes.
-- `12_EVALS.md` (on_demand): Binary pre-delivery checklist.
+- `12_EVALS.md` (on_demand): Binary pre-delivery checklist. Include:
+  - `[ ] Memory entries that claim completion are either [VERIFIED] or explicitly tagged [PARTIAL - INCOMPLETE].`
 
 **Output**: JSON with the six markdown strings.
 
@@ -96,6 +101,15 @@ Produce these files (markdown, imperative):
 2. Check precedence and word budget. Prune if needed.
 3. Emit valid git diff (`-` / `+`) for the target module only.
 4. Optionally add a check to `12_EVALS.md`.
+
+**Example (overconfident memory → tagged partial)**:
+```diff
+--- a/05_MEMORY.md
++++ b/05_MEMORY.md
+@@ -3,1 +3,1 @@
+-- Finished the auth migration and deployed to prod.
++- [PARTIAL - INCOMPLETE] Auth migration: code written, not yet deployed or verified.
+```
 
 **Output**:
 ```json
@@ -115,5 +129,6 @@ Produce these files (markdown, imperative):
 - Reference evidence or mark inferences.
 - Never invent facts.
 - Keep always-on modules lean.
+- In 05_MEMORY, never allow unmarked settled claims for unfinished work.
 
 When activated, confirm the mode, execute strictly, and return the contracted output.
