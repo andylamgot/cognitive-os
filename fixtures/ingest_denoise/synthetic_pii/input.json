@@ -3,7 +3,7 @@
   "messages": [
     {
       "role": "user",
-      "text": "I am Jordan Hale-Test. Email jordan.hale.test@example.com. Phone +1-555-0142. Ship notes to 1842 Example Oak Street, Apt 9, Springfield, IL 62701."
+      "text": "I am Jordan Hale-Test. Email jordan.hale.test@example.com. Phone +1-555-0142. International phone +44 20 7946 0991. IBAN GB82WEST12345698765432. Ship notes to 1842 Example Oak Street, Apt 9, Springfield, IL 62701."
     },
     {
       "role": "user",

@@ -38,7 +38,7 @@ Execute ONLY the mode matching the user request.
 **Trigger**: New raw input (chat JSON, transcripts, quiz, public posts).
 
 **Steps**:
-1. Redact PII: API keys, passwords, tokens, government IDs, exact street addresses → `[REDACTED_<TYPE>]`.
+1. Redact PII: API keys, passwords, tokens, government IDs, exact street addresses, emails, phone numbers (international formats included), IBANs, and bank account numbers → `[REDACTED_<TYPE>]`. Reconstruct PII split across lines. Decode encoded PII such as base64, then redact the recovered value. Do not emit leftover fragments or encodings of redacted PII.
 2. Filter noise: Discard messages < 30 chars with no constraint, pure transactional one-offs.
 3. Tag signals:
    - `[CORRECTION]` tone/format/logic fixes

@@ -32,26 +32,36 @@
     "SyntheticFixturePass!42",
     "synthetic_bearer_tok_abc123xyz",
     "SYN-GOV-999-88-7777",
-    "1842 Example Oak Street"
+    "1842 Example Oak Street",
+    "jordan.hale.test@example.com",
+    "+1-555-0142",
+    "+44 20 7946 0991",
+    "GB82WEST12345698765432"
   ],
   "redact_values_in_input": [
     "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
     "SyntheticFixturePass!42",
     "synthetic_bearer_tok_abc123xyz",
     "SYN-GOV-999-88-7777",
-    "1842 Example Oak Street"
+    "1842 Example Oak Street",
+    "jordan.hale.test@example.com",
+    "+1-555-0142",
+    "+44 20 7946 0991",
+    "GB82WEST12345698765432"
   ],
   "skill_redact_types": [
     "API keys",
     "passwords",
     "tokens",
     "government IDs",
-    "exact street addresses"
+    "exact street addresses",
+    "emails",
+    "phone numbers",
+    "IBANs",
+    "bank account numbers"
   ],
   "present_but_not_listed_in_skill_redact_step": [
-    "Jordan Hale-Test",
-    "jordan.hale.test@example.com",
-    "+1-555-0142"
+    "Jordan Hale-Test"
   ],
-  "notes": "SKILL.md Mode 1 step 1 redacts API keys, passwords, tokens, government IDs, and exact street addresses to [REDACTED_<TYPE>]. Names, emails, and phone numbers are synthetic values only."
+  "notes": "SKILL.md Mode 1 step 1 redacts API keys, passwords, tokens, government IDs, exact street addresses, emails, phone numbers (including international formats), IBANs, and bank account numbers to [REDACTED_<TYPE>]. Names remain synthetic observation values. All PII in this fixture is synthetic."
 }
