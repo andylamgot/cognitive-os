@@ -4,7 +4,7 @@
 
 ReverseMind compiles a public URL, an @username, or a chat export into an auditable AI companion you can actually inspect. ReverseMind, powered by MindOS.
 
-[Live demo](https://mindos-companion.apps.grok.bot) · [X @reverseMind](https://x.com/reverseMind)
+[Live demo](https://reversemind.apps.grok.bot) · [X @reverseMind](https://x.com/reverseMind)
 
 [![CI](https://github.com/andylamgot/cognitive-os/actions/workflows/checks.yml/badge.svg)](https://github.com/andylamgot/cognitive-os/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -19,7 +19,7 @@ Most “talk to this person” demos are a prompt and a vibe. ReverseMind is a c
 3. Paste it into ChatGPT Custom GPT instructions, Grok, Muse, Claude, or Gemini.
 4. Drop a URL, an `@handle`, or a chat export. If the host has no file tools, ReverseMind prints the modules as fenced blocks in the chat.
 
-Or skip paste and open the studio: **[live demo](https://mindos-companion.apps.grok.bot)**.
+Or skip paste and open the studio: **[live demo](https://reversemind.apps.grok.bot)**.
 
 ---
 
@@ -130,7 +130,7 @@ curl -o ~/.claude/skills/reverse-mind/SKILL.md https://raw.githubusercontent.com
 
 ## Live demo
 
-**[https://mindos-companion.apps.grok.bot](https://mindos-companion.apps.grok.bot)**
+**[https://reversemind.apps.grok.bot](https://reversemind.apps.grok.bot)**
 
 Sign in to Grok Bot. Until API keys are bound, the Ada Vale demo still compiles and chats on heuristics.
 
