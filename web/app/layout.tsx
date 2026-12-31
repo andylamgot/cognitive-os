@@ -16,7 +16,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mindos-companion.apps.grok.bot"),
+  metadataBase: new URL(PRODUCT.liveUrl),
   title: {
     default: PRODUCT.name,
     template: `%s · ${PRODUCT.name}`,

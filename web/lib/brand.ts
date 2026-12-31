@@ -2,8 +2,9 @@
 export const PRODUCT = {
   name: "ReverseMind",
   engine: "MindOS",
-  slug: "reverse-mind",
+  slug: "reversemind",
   handle: "@reverseMind",
+  liveUrl: "https://reversemind.apps.grok.bot",
   tagline: "Drop an @. Meet their mind.",
   poweredBy: "ReverseMind, powered by MindOS",
   simulationLabel: "AI simulation — not the real person",
