@@ -44,6 +44,7 @@ INGEST_KEYS = (
     "pii_redactions_count",
     "clusters",
 )
+INGEST_STATUSES = ("READY", "INSUFFICIENT_DATA")
 CLUSTER_KEYS = (
     "IDENTITY_STYLE",
     "PHILOSOPHY_VALUES",
@@ -101,22 +102,45 @@ def word_count(text: str) -> int:
     return len(WORD_RE.findall(text))
 
 
+def is_ingest_payload(data: object) -> bool:
+    return isinstance(data, dict) and "status" in data and "clusters" in data
+
+
+def check_ingest_status(label: str, data: object, errors: list[str]) -> None:
+    if not is_ingest_payload(data):
+        return
+    status = data.get("status")
+    if status not in INGEST_STATUSES:
+        fail(
+            errors,
+            f"{label}: ingest status must be READY or INSUFFICIENT_DATA, got {status!r}",
+        )
+
+
 def check_json_examples(errors: list[str]) -> None:
     for path in iter_files((".json",)):
         try:
-            json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             fail(errors, f"{path.relative_to(ROOT)}: invalid JSON ({exc})")
+            continue
+        check_ingest_status(str(path.relative_to(ROOT)), data, errors)
     for path in iter_files((".md",)):
         text = path.read_text(encoding="utf-8")
         for index, match in enumerate(JSON_FENCE.finditer(text)):
             try:
-                json.loads(match.group(1))
+                data = json.loads(match.group(1))
             except json.JSONDecodeError as exc:
                 fail(
                     errors,
                     f"{path.relative_to(ROOT)} json fence {index}: invalid JSON ({exc})",
                 )
+                continue
+            check_ingest_status(
+                f"{path.relative_to(ROOT)} json fence {index}",
+                data,
+                errors,
+            )
 
 
 def budget_limit() -> int:
@@ -205,6 +229,8 @@ def check_evidence_and_structure(errors: list[str]) -> None:
         PRECEDENCE,
         EVALS_LINE,
         "If surviving signals < 5 → `INSUFFICIENT_DATA`.",
+        "`READY`",
+        "`INSUFFICIENT_DATA`",
         "[REDACTED_<TYPE>]",
     )
     for bit in required_skill_bits:

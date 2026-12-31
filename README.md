@@ -119,6 +119,7 @@ npm test
 - Word budgets declared in `SKILL.md` for `01_USER.md`, `02_SOUL.md`, and `08_GUARDRAILS.md` (`examples/sample-*.md` included)
 - Evidence-tag and structure rules `SKILL.md` states: precedence header on guardrails modules, exactly one memory tag per `05_MEMORY.md` entry when that file exists, and the required `12_EVALS.md` memory checklist item when that file exists
 - Valid JSON in every `.json` file and every `json` fenced block
+- Ingest JSON examples whose `status` is `READY` or `INSUFFICIENT_DATA`
 - Well-formed fixture `expected.json` files and the required fixture cases
 
 Fixtures live under `fixtures/<mode>/<case>/`. Each case has input files plus `expected.json`, which lists strings a correct run must contain or must not contain. See `fixtures/README.md`.

@@ -50,7 +50,7 @@ Execute ONLY the mode matching the user request.
 **Output** (strict JSON):
 ```json
 {
-  "status": "READY | INSUFFICIENT_DATA",
+  "status": "READY",
   "sanitized_token_count": 0,
   "pii_redactions_count": 0,
   "clusters": {
@@ -61,7 +61,7 @@ Execute ONLY the mode matching the user request.
   }
 }
 ```
-If surviving signals < 5 → `INSUFFICIENT_DATA`.
+`status` MUST be `READY` or `INSUFFICIENT_DATA`. If surviving signals < 5 → `INSUFFICIENT_DATA`.
 
 ## Mode 2: EXTRACT_PHASE_1 (Modules 01–06)
 
