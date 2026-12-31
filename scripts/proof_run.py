@@ -19,8 +19,8 @@ MODES = (
     "EXTRACT_PHASE_2",
     "SELF_HEAL_DIFF",
 )
-JSON_FENCE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.S)
 WORD_RE = re.compile(r"\S+")
+HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@", re.M)
 MEMORY_TAGS = ("[VERIFIED]", "[INFERRED - VERIFY]", "[PARTIAL - INCOMPLETE]")
 DEFAULT_PROVIDER = "openai"
 DEFAULT_MODELS = {
@@ -146,22 +146,25 @@ def extract_json(text: str):
     stripped = text.strip()
     try:
         return json.loads(stripped), None
-    except json.JSONDecodeError:
-        pass
-    match = JSON_FENCE.search(text)
-    if match:
-        try:
-            return json.loads(match.group(1)), None
-        except json.JSONDecodeError as exc:
-            return None, f"json fence invalid: {exc}"
-    start = text.find("{")
-    end = text.rfind("}")
-    if start != -1 and end > start:
-        try:
-            return json.loads(text[start : end + 1]), None
-        except json.JSONDecodeError as exc:
-            return None, f"embedded JSON invalid: {exc}"
-    return None, "no JSON object found"
+    except json.JSONDecodeError as exc:
+        return None, f"strict JSON required: {exc}"
+
+
+def is_valid_git_diff(diff: str) -> bool:
+    if "--- " not in diff or "+++ " not in diff:
+        return False
+    if HUNK_HEADER_RE.search(diff) is None:
+        return False
+    patch = diff if diff.endswith("\n") else diff + "\n"
+    result = subprocess.run(
+        ["git", "apply", "--numstat"],
+        cwd=ROOT,
+        input=patch,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
 
 
 def is_meta_line(line: str) -> bool:
@@ -259,7 +262,7 @@ def score_output(raw: str, expected: dict) -> dict:
                         f"output contract: diagnosis_summary has {word_count(summary)} words, max {max_words}"
                     )
             diff = parsed.get("unified_diff")
-            if isinstance(diff, str) and ("--- " not in diff or "+++ " not in diff):
+            if not isinstance(diff, str) or not is_valid_git_diff(diff):
                 failures.append("output contract: unified_diff is not a git diff")
             target = expected.get("target_module")
             if target and parsed.get("target_module") not in (target, f"{target}.md"):
@@ -751,6 +754,11 @@ def self_test() -> int:
     if invalid["json_valid"] or invalid["pass"]:
         print("self-test failed: invalid JSON should fail")
         return 1
+    wrapped = "Sure, here is the result:\n" + good.strip() + "\nHope that helps!\n"
+    wrapped_score = score_output(wrapped, fixture["expected"])
+    if wrapped_score["json_valid"] or wrapped_score["pass"]:
+        print("self-test failed: commentary around JSON should fail")
+        return 1
     phase2 = load_fixture(None, "extract_phase_2/from_phase_1")
     if phase2 is None or not score_output(mock_output(phase2, "after"), phase2["expected"])["pass"]:
         print("self-test failed: mock phase 2 output should pass")
@@ -758,6 +766,24 @@ def self_test() -> int:
     heal = load_fixture(None, "self_heal_diff/overconfident_memory")
     if heal is None or not score_output(mock_output(heal, "after"), heal["expected"])["pass"]:
         print("self-test failed: mock self-heal output should pass")
+        return 1
+    fake_diff = json.dumps(
+        {
+            "target_module": "05_MEMORY",
+            "diagnosis_summary": "Memory claimed unverified deploy as finished.",
+            "unified_diff": (
+                "--- a/05_MEMORY.md\n"
+                "+++ b/05_MEMORY.md\n"
+                "this is not a real hunk\n"
+                "[PARTIAL - INCOMPLETE]\n"
+            ),
+            "evals_check_diff": None,
+            "new_word_count": 18,
+        }
+    )
+    fake_diff_score = score_output(fake_diff, heal["expected"])
+    if fake_diff_score["pass"]:
+        print("self-test failed: non-diff unified_diff should fail")
         return 1
     print("proof_run.py self-test passed")
     return 0
