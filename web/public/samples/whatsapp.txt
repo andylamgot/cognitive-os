@@ -1,0 +1,9 @@
+[12/28/2026, 9:14:02 AM] Ada Vale: Never use hype language in generated modules. Prefer tables over long prose.
+[12/28/2026, 9:14:40 AM] Sam Other: Can you take my API key sk-other-person-secret?
+[12/28/2026, 9:15:11 AM] Ada Vale: No. Model only my messages. Guardrails outrank persona tone.
+[12/28/2026, 9:16:02 AM] Ada Vale: We decided to keep always-on modules under 400 words and load the rest on demand.
+[12/28/2026, 9:17:20 AM] Ada Vale: When evidence is missing, insert a missing-evidence tag and do not invent facts.
+[12/28/2026, 9:18:01 AM] Ada Vale: Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+[12/28/2026, 9:18:44 AM] Ada Vale: Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+[12/28/2026, 9:19:12 AM] Ada Vale: Risk tolerance is high on agent experiments and low on compliance or data privacy mistakes.
+[12/28/2026, 9:20:03 AM] Ada Vale: Active work is a TypeScript agent toolkit for small businesses.

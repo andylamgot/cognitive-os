@@ -7,5 +7,5 @@
     "MD033": false
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", "proof-out/**"]
+  "ignores": ["node_modules/**", "proof-out/**", "web/.next/**", "web/node_modules/**"]
 }

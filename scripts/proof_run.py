@@ -712,7 +712,7 @@ def render_report(
     mode = "dry-run" if dry_run else ("mock" if mock else "live")
     lines = [
         REPORT_MARKER,
-        "# CognitiveOS proof report",
+        "# MindOS proof report",
         "",
         f"- Mode: `{mode}`",
         f"- Provider: `{config['provider']}` / `{config['model']}`",
@@ -961,7 +961,7 @@ def self_test() -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run CognitiveOS fixtures against SKILL.md and score expected.json contracts."
+        description="Run MindOS fixtures against SKILL.md and score expected.json contracts."
     )
     parser.add_argument("--out", default="proof-out", help="output directory")
     parser.add_argument("--runs", type=int, help="runs per fixture; overrides PROOF_RUNS")

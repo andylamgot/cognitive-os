@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(196, 92, 38, 0.08), transparent 50%),
+    linear-gradient(180deg, #f7f3ea 0%, #efe8d9 100%);
+  color: #14110e;
+}
+
+.rule {
+  border-color: rgba(20, 17, 14, 0.12);
+}
+
+.paper-card {
+  background: rgba(255, 252, 246, 0.86);
+  border: 1px solid rgba(20, 17, 14, 0.1);
+  box-shadow: 0 24px 60px -36px rgba(20, 17, 14, 0.4);
+}
+
+.sim-banner {
+  letter-spacing: 0.12em;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 17, 14, 0.2);
+  border-radius: 99px;
+}
