@@ -10,7 +10,7 @@ fixtures/
   self_heal_diff/<case>/input.* + expected.json
 ```
 
-`expected.json` does not store a full golden transcript. It lists what a correct run of the named mode must contain or must not contain, using only rules stated in `SKILL.md`.
+`expected.json` does not store a full golden transcript. It lists what a correct run of the named mode must contain or must not contain, using only rules stated in `SKILL.md`. Extract fixtures set `output_contract.precedence_required_in_each_module` so every emitted module must carry the invariant 3 precedence string.
 
 Required fields:
 

@@ -3,6 +3,10 @@
 **Load tier**: always_on  
 **Word budget**: < 400
 
+## Conflict Resolution Precedence
+
+`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > 07_SKILL.md (P3) > 03_PERSONA.md (P4)`
+
 ## Core Framework
 
 Principles first. Method always. Hype last.

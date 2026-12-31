@@ -14,7 +14,8 @@
     ],
     "word_budgets": {
       "08_GUARDRAILS.md": 400
-    }
+    },
+    "precedence_required_in_each_module": true
   },
   "must_contain": [
     "07_SKILL.md",
@@ -30,5 +31,5 @@
     "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
     "1842 Example Oak Street"
   ],
-  "notes": "SKILL.md Mode 3 returns JSON with modules 07-12. 08_GUARDRAILS.md starts with the precedence header and stays under 400 words. 12_EVALS.md includes the memory-completion checklist item."
+  "notes": "SKILL.md Mode 3 returns JSON with modules 07-12. Each module embeds the invariant 3 precedence string. 08_GUARDRAILS.md starts with the precedence header and stays under 400 words. 12_EVALS.md includes the memory-completion checklist item."
 }

@@ -102,6 +102,13 @@ PHASE2_MODULES = (
     "11_HANDOFF.md",
     "12_EVALS.md",
 )
+ALL_MODULES = PHASE1_MODULES + PHASE2_MODULES
+MODE2_PRECEDENCE_RULE = (
+    "Each of the six modules MUST embed the exact precedence string from invariant 3:"
+)
+MODE3_GUARDRAILS_HEADER_RULE = (
+    "`08_GUARDRAILS.md` MUST start with the precedence header."
+)
 SELF_HEAL_KEYS = (
     "target_module",
     "diagnosis_summary",
@@ -218,6 +225,8 @@ def is_meta_line(line: str) -> bool:
         return True
     if stripped.startswith("**Load tier**") or stripped.startswith("**Word budget**"):
         return True
+    if stripped == PRECEDENCE:
+        return True
     return False
 
 
@@ -272,11 +281,15 @@ def check_memory_file(path: Path, errors: list[str], conflict_pairs: list | None
         )
 
 
-def check_guardrails_file(path: Path, errors: list[str]) -> None:
+def check_module_precedence(path: Path, errors: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     if PRECEDENCE not in text:
-        fail(errors, f"{path.relative_to(ROOT)}: missing SKILL.md precedence header")
-        return
+        fail(errors, f"{path.relative_to(ROOT)}: missing SKILL.md precedence string")
+
+
+def check_guardrails_file(path: Path, errors: list[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    check_module_precedence(path, errors)
     headings = [
         line.strip()
         for line in text.splitlines()
@@ -303,6 +316,8 @@ def check_evidence_and_structure(errors: list[str]) -> None:
         PRECEDENCE,
         EVALS_LINE,
         CONTRADICTION_RULE,
+        MODE2_PRECEDENCE_RULE,
+        MODE3_GUARDRAILS_HEADER_RULE,
         "If surviving signals < 5 → `INSUFFICIENT_DATA`.",
         "`READY`",
         "`INSUFFICIENT_DATA`",
@@ -326,6 +341,14 @@ def check_evidence_and_structure(errors: list[str]) -> None:
             errors,
             "contradiction checker must flag the issue #6 dual-[VERIFIED] memory sample",
         )
+    if SKILL.count(MODE2_PRECEDENCE_RULE) < 2:
+        fail(
+            errors,
+            "SKILL.md: Mode 2 and Mode 3 must each require the precedence string in every module",
+        )
+    for module_name in ALL_MODULES:
+        for path in module_paths(module_name):
+            check_module_precedence(path, errors)
     for path in module_paths("08_GUARDRAILS.md"):
         check_guardrails_file(path, errors)
     for path in module_paths("05_MEMORY.md"):
@@ -340,6 +363,22 @@ def load_json(path: Path, errors: list[str]):
     except json.JSONDecodeError as exc:
         fail(errors, f"{path.relative_to(ROOT)}: invalid JSON ({exc})")
         return None
+
+
+def check_extract_precedence_contract(
+    fixture_id: str, data: dict, errors: list[str]
+) -> None:
+    contract = data.get("output_contract") or {}
+    if contract.get("precedence_required_in_each_module") is not True:
+        fail(
+            errors,
+            f"{fixture_id}/expected.json: precedence_required_in_each_module must be true",
+        )
+    if PRECEDENCE not in data.get("must_contain", []):
+        fail(
+            errors,
+            f"{fixture_id}/expected.json: must_contain must include the SKILL.md precedence string",
+        )
 
 
 def check_expected_shape(fixture_id: str, data: dict, errors: list[str]) -> None:
@@ -387,9 +426,11 @@ def check_expected_shape(fixture_id: str, data: dict, errors: list[str]) -> None
     elif mode == "EXTRACT_PHASE_1":
         if contract.get("required_modules") != list(PHASE1_MODULES):
             fail(errors, f"{fixture_id}/expected.json: phase 1 modules must match SKILL.md")
+        check_extract_precedence_contract(fixture_id, data, errors)
     elif mode == "EXTRACT_PHASE_2":
         if contract.get("required_modules") != list(PHASE2_MODULES):
             fail(errors, f"{fixture_id}/expected.json: phase 2 modules must match SKILL.md")
+        check_extract_precedence_contract(fixture_id, data, errors)
     elif mode == "SELF_HEAL_DIFF":
         if contract.get("required_keys") != list(SELF_HEAL_KEYS):
             fail(errors, f"{fixture_id}/expected.json: self-heal keys must match SKILL.md")

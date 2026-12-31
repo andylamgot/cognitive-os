@@ -80,6 +80,10 @@ Produce these files (markdown, imperative):
 - `05_MEMORY.md` (workspace): chronological decisions, validated parameters, failure modes. Every entry MUST be tagged `[VERIFIED]`, `[INFERRED - VERIFY]`, or `[PARTIAL - INCOMPLETE]`. Never write settled language for incomplete work. Never tag two conflicting claims `[VERIFIED]`.
 - `06_KNOWLEDGE.md` (workspace): proprietary lexicon, codenames, domain definitions, canonical sources.
 
+Each of the six modules MUST embed the exact precedence string from invariant 3:
+`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > 07_SKILL.md (P3) > 03_PERSONA.md (P4)`
+Keep `01_USER.md` and `02_SOUL.md` under 400 words after embedding.
+
 **Output**: JSON with the six markdown strings.
 
 ## Mode 3: EXTRACT_PHASE_2 (Modules 07–12)
@@ -87,12 +91,16 @@ Produce these files (markdown, imperative):
 **Trigger**: After Phase 1.
 
 - `07_SKILL.md` (on_demand): Top 1–2 workflows as Trigger → CoT → Schema → Edge cases.
-- `08_GUARDRAILS.md` (always_on, <400 words): Start with precedence header. Redlines, privacy locks, architectural bans, fact-checking rules.
+- `08_GUARDRAILS.md` (always_on, <400 words): Start with precedence header. Redlines, privacy locks, architectural bans, fact-checking rules. Keep under 400 words after embedding.
 - `09_TOOLS.md` (on_demand): WHEN <condition> → MUST CALL <tool> routing.
 - `10_WORKFLOW.md` (on_demand): End-to-end state machines with HITL gates.
 - `11_HANDOFF.md` (on_demand): Cross-agent protocols, payloads, read scopes.
 - `12_EVALS.md` (on_demand): Binary pre-delivery checklist. Include:
   - `[ ] Memory entries that claim completion are either [VERIFIED] or explicitly tagged [PARTIAL - INCOMPLETE].`
+
+Each of the six modules MUST embed the exact precedence string from invariant 3:
+`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > 07_SKILL.md (P3) > 03_PERSONA.md (P4)`
+`08_GUARDRAILS.md` MUST start with the precedence header.
 
 **Output**: JSON with the six markdown strings.
 
