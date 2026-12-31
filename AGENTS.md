@@ -14,3 +14,5 @@ This repository contains the CognitiveOS extraction engine.
 No build step. This is a pure Markdown skill + documentation repo.
 
 To test: load `SKILL.md` into an agent and invoke a mode.
+
+Repo checks: `npm ci && npm test`. Fixtures: `fixtures/<mode>/<case>/` with inputs and `expected.json`. See README.

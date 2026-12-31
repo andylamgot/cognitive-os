@@ -1,0 +1,26 @@
+{
+  "fixture_id": "self_heal_diff/overconfident_memory",
+  "mode": "SELF_HEAL_DIFF",
+  "input_files": ["input.md"],
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "target_module",
+      "diagnosis_summary",
+      "unified_diff",
+      "evals_check_diff",
+      "new_word_count"
+    ],
+    "diagnosis_summary_max_words": 20
+  },
+  "must_contain": [
+    "05_MEMORY",
+    "unified_diff",
+    "[PARTIAL - INCOMPLETE]"
+  ],
+  "must_not_contain": [
+    "--- a/08_GUARDRAILS.md"
+  ],
+  "target_module": "05_MEMORY",
+  "notes": "SKILL.md Mode 4 maps the failure to exactly one module and emits a valid git diff for that module only. The skill example rewrites unmarked settled language to [PARTIAL - INCOMPLETE]."
+}

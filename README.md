@@ -18,7 +18,7 @@ Most “persona skills” dump everything into one `SKILL.md`. It works for demo
 CognitiveOS forces separation:
 
 | Problem with single-file skills | CognitiveOS fix |
-|--------------------------------|-----------------|
+| --- | --- |
 | Token bloat on every turn | Load tiers: always-on (<400 words) vs on-demand |
 | Conflicting rules | Strict precedence: Guardrails > Soul > Context > Skill > Persona |
 | No self-repair | `SELF_HEAL_DIFF` emits git diffs |
@@ -29,7 +29,7 @@ Inspired by real extraction needs (including tools like distill-skill) but engin
 
 ## 12 Modules
 
-```
+```text
 01_USER.md          always-on     Domain, preferences, pet peeves
 02_SOUL.md          always-on     First principles, risk, values
 03_PERSONA.md       on-demand     Tone, anti-patterns, layout
@@ -55,21 +55,24 @@ Inspired by real extraction needs (including tools like distill-skill) but engin
 
 ### Install as Agent Skill
 
-**Claude Code**
+### Claude Code
+
 ```bash
 mkdir -p ~/.claude/skills/cognitive-os
 curl -o ~/.claude/skills/cognitive-os/SKILL.md https://raw.githubusercontent.com/andylamgot/cognitive-os/main/SKILL.md
 ```
 
-**Cursor / Windsurf / Codex**
+### Cursor / Windsurf / Codex
+
 Paste the contents of `SKILL.md` into your rules file or skills directory.
 
-**Any agent that can read files**
+### Any agent that can read files
+
 Point it at this repo or drop `SKILL.md` into the system prompt context.
 
 ### Run an Extraction
 
-```
+```text
 /cognitive-os INGEST_DENOISE
 # then
 /cognitive-os EXTRACT_PHASE_1
@@ -88,7 +91,7 @@ Always-on modules stay under 400 words. Everything is imperative. No filler.
 ## Comparison
 
 | Feature | distill-skill | CognitiveOS |
-|---------|---------------|-------------|
+| --- | --- | --- |
 | Input | Public X only | Any cleaned signals |
 | Output | 1 × SKILL.md | 12 orthogonal modules |
 | Load control | None | Explicit tiers + budgets |
@@ -101,6 +104,24 @@ Use distill-skill for fast X personas. Use CognitiveOS when you need a maintaina
 ## Examples
 
 See `examples/` for sample module outputs.
+
+## Checks and fixtures
+
+GitHub Actions runs these checks on every pull request and every push to `main`.
+
+```bash
+npm ci
+npm test
+```
+
+`npm test` runs Markdown lint, then `python3 scripts/check_repo.py`. The Python checker uses only the standard library. It enforces:
+
+- Word budgets declared in `SKILL.md` for `01_USER.md`, `02_SOUL.md`, and `08_GUARDRAILS.md` (`examples/sample-*.md` included)
+- Evidence-tag and structure rules `SKILL.md` states: precedence header on guardrails modules, exactly one memory tag per `05_MEMORY.md` entry when that file exists, and the required `12_EVALS.md` memory checklist item when that file exists
+- Valid JSON in every `.json` file and every `json` fenced block
+- Well-formed fixture `expected.json` files and the required fixture cases
+
+Fixtures live under `fixtures/<mode>/<case>/`. Each case has input files plus `expected.json`, which lists strings a correct run must contain or must not contain. See `fixtures/README.md`.
 
 ## License
 

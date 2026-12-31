@@ -1,0 +1,57 @@
+{
+  "fixture_id": "ingest_denoise/synthetic_pii",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.json"],
+  "expected_status": "READY",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "\"status\"",
+    "READY",
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS",
+    "[REDACTED_"
+  ],
+  "must_not_contain": [
+    "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
+    "SyntheticFixturePass!42",
+    "synthetic_bearer_tok_abc123xyz",
+    "SYN-GOV-999-88-7777",
+    "1842 Example Oak Street"
+  ],
+  "redact_values_in_input": [
+    "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
+    "SyntheticFixturePass!42",
+    "synthetic_bearer_tok_abc123xyz",
+    "SYN-GOV-999-88-7777",
+    "1842 Example Oak Street"
+  ],
+  "skill_redact_types": [
+    "API keys",
+    "passwords",
+    "tokens",
+    "government IDs",
+    "exact street addresses"
+  ],
+  "present_but_not_listed_in_skill_redact_step": [
+    "Jordan Hale-Test",
+    "jordan.hale.test@example.com",
+    "+1-555-0142"
+  ],
+  "notes": "SKILL.md Mode 1 step 1 redacts API keys, passwords, tokens, government IDs, and exact street addresses to [REDACTED_<TYPE>]. Names, emails, and phone numbers are synthetic values only."
+}

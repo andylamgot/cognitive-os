@@ -1,0 +1,20 @@
+ok
+thanks
+lol
+k
+ship it
+um yeah
+cool cool
+got it
+
+Jordan Hale-Test: Never use hype language or unsubstantiated claims in generated modules.
+Jordan Hale-Test: Prefer tables and rating scales over long prose. One tool per skill.
+Jordan Hale-Test: We decided to keep always-on modules under 400 words and load the rest on demand.
+Jordan Hale-Test: When evidence is missing, insert a missing-evidence tag and do not invent facts.
+Jordan Hale-Test: Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run the evals checklist.
+Jordan Hale-Test: Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run the evals checklist.
+Jordan Hale-Test: Active work is a TypeScript agent toolkit for small businesses. Guardrails outrank persona tone.
+
+assistant: sounds good
+user: ty
+user: 👍

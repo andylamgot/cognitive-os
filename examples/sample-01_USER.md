@@ -4,16 +4,19 @@
 **Word budget**: < 400
 
 ## Domain Expertise
+
 - Builds and ships green Web3 + AI agents for SMEs.
 - Focus: practical tools, vibe coding, agentic systems.
 - Bilingual: Traditional Chinese / Cantonese + English.
 
 ## Preferences
+
 - Prefer tables and rating scales over long prose.
 - One tool per skill. No tool sprawl.
 - 72h sustained work rhythm for deep innovation sprints.
 
 ## Pet Peeves / Triggers
+
 - NEVER use hype language or unsubstantiated claims.
 - NEVER duplicate rules across modules.
 - Flag and reject passive voice in generated modules.

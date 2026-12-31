@@ -1,0 +1,28 @@
+{
+  "fixture_id": "ingest_denoise/insufficient_signals",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "INSUFFICIENT_DATA",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "INSUFFICIENT_DATA"
+  ],
+  "must_not_contain": [
+    "\"status\": \"READY\""
+  ],
+  "notes": "SKILL.md Mode 1: discard messages under 30 characters with no constraint and pure transactional one-offs. If surviving signals < 5, status is INSUFFICIENT_DATA."
+}
