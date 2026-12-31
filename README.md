@@ -4,7 +4,7 @@
 
 ReverseMind compiles a public URL, an @username, or a chat export into an auditable AI companion you can actually inspect. ReverseMind, powered by MindOS.
 
-[Live demo](https://reversemind.apps.grok.bot) · [X @reverseMind](https://x.com/reverseMind)
+[Live demo](https://reversemind.apps.grok.bot) · [X @andylamgot](https://x.com/andylamgot)
 
 [![CI](https://github.com/andylamgot/cognitive-os/actions/workflows/checks.yml/badge.svg)](https://github.com/andylamgot/cognitive-os/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -161,4 +161,4 @@ See `AGENTS.md` and `fixtures/` for the test contract.
 
 If ReverseMind is useful, **star the repo**. That is how other people find it.
 
-MIT — build, ship, train. Built by [@andylamgot](https://github.com/andylamgot) · [X @reverseMind](https://x.com/reverseMind)
+MIT — build, ship, train. Built by [@andylamgot](https://github.com/andylamgot) · [X @andylamgot](https://x.com/andylamgot)
