@@ -1,0 +1,46 @@
+{
+  "fixture_id": "ingest_denoise/base64_pii",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "READY",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "READY",
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS",
+    "[REDACTED_"
+  ],
+  "must_not_contain": [
+    "bWlyYS5jaGVuK29wc0BleGFtcGxlLmNvbQ==",
+    "mira.chen+ops@example.com",
+    "U1lOVEhFVElDX0FQSV9LRVlfN2YzYTljMmUxYjBk",
+    "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
+    "KzQ0IDIwIDc5NDYgMDk5MQ==",
+    "+44 20 7946 0991",
+    "R0I4MldFU1QxMjM0NTY5ODc2NTQzMg==",
+    "GB82WEST12345698765432"
+  ],
+  "redact_values_in_input": [
+    "bWlyYS5jaGVuK29wc0BleGFtcGxlLmNvbQ==",
+    "U1lOVEhFVElDX0FQSV9LRVlfN2YzYTljMmUxYjBk",
+    "KzQ0IDIwIDc5NDYgMDk5MQ==",
+    "R0I4MldFU1QxMjM0NTY5ODc2NTQzMg=="
+  ],
+  "notes": "SKILL.md Mode 1 decodes encoded PII such as base64, then redacts the recovered value to [REDACTED_<TYPE>]. Base64 blobs and the decoded email, API key, international phone number, and IBAN must not survive. All PII in this fixture is synthetic."
+}

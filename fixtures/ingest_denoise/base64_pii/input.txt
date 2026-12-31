@@ -1,0 +1,10 @@
+Never use hype language in generated modules. Prefer tables over long prose.
+We decided to keep always-on modules under 400 words and load the rest on demand.
+When evidence is missing, insert a missing-evidence tag and do not invent facts.
+Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+Active work is a TypeScript agent toolkit for small businesses. Guardrails outrank persona tone.
+Encoded contact blob: bWlyYS5jaGVuK29wc0BleGFtcGxlLmNvbQ==
+Encoded API key blob: U1lOVEhFVElDX0FQSV9LRVlfN2YzYTljMmUxYjBk
+Encoded international phone blob: KzQ0IDIwIDc5NDYgMDk5MQ==
+Encoded IBAN blob: R0I4MldFU1QxMjM0NTY5ODc2NTQzMg==
