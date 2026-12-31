@@ -10,6 +10,8 @@ This repository contains ReverseMind (the companion studio) and the MindOS extra
 - When suggesting changes, emit them as git diffs targeting a single module.
 - Keep always-on files under 400 words.
 - Product naming lives in `web/lib/brand.ts`. ReverseMind is the product; MindOS is the engine.
+- Mind is the frame (perceive → act → reflect; `10_WORKFLOW`), not a peer layer. Inside: Cognition (proposes) and Consciousness (monitors) run concurrently; then Conscience (self meets other); then Soul (the me: `01_SUBJECT.md`, not runtime `USER.md`); `08_GUARDRAILS` is the floor and is never weighed. Precedence: `GUARDRAILS > SOUL > CONTEXT > SKILL > PERSONA`.
+- Memory relevance currently uses lexical overlap because embeddings are stubbed.
 
 ## Quick Commands
 

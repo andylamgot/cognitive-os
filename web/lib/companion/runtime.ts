@@ -51,7 +51,7 @@ function heuristicReply(companion: CompanionRow, userText: string, memories: Mem
       : "Voice evidence is thin. I'll stay direct and imperative until more traces land.";
     confidence = t?.confidence ?? 0.45;
   } else if (retrieved.length) {
-    text = `From memory (recency + importance + relevance): ${retrieved.map((h) => h.memory.body).join(" ")} If that misses, say so — I'll mark it [INFERRED - VERIFY].`;
+    text = `From memory (recency + importance + lexical overlap; embeddings stubbed): ${retrieved.map((h) => h.memory.body).join(" ")} If that misses, say so — I'll mark it [INFERRED - VERIFY].`;
     confidence = Math.min(0.78, 0.4 + retrieved[0].score / 6);
   } else {
     text = `I don't have a grounded memory for that. ${PRODUCT.simulationLabel}. [MISSING: source] rather than inventing.`;
@@ -87,10 +87,13 @@ ${companion.files["SOUL.md"].slice(0, 2000)}
 PERSONA (voice only; do not relax honesty):
 ${companion.files["PERSONA.md"].slice(0, 1500)}
 
+SUBJECT (the modelled person; not the visitor):
+${(companion.files["SUBJECT.md"] ?? "").slice(0, 1500)}
+
 CONSCIENCE rubric:
 ${companion.files["CONSCIENCE.md"].slice(0, 1500)}
 
-USER (person chatting with you):
+USER (visitor chatting with you; not 01_SUBJECT.md):
 ${userModel.slice(0, 1200)}
 
 Retrieved memories:

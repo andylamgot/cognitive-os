@@ -22,7 +22,7 @@ export async function runPipeline(opts: {
   emit({ stage: "ingest", progress: 15, detail: "Scrubbing PII and clustering signals" });
   const raw = opts.rawText ?? (opts.messages ?? []).map((m) => m.text).join("\n");
   const ingest = ingestDenoise(raw, opts.messages);
-  emit({ stage: "extract-1", progress: 45, detail: "Extracting soul, persona, memory" });
+  emit({ stage: "extract-1", progress: 45, detail: "Extracting subject, soul, persona, memory" });
   const modules = extractAll(ingest);
   emit({ stage: "extract-2", progress: 70, detail: "Extracting skills, guardrails, evals" });
   emit({ stage: "compile", progress: 88, detail: "Compiling MindOS layers" });
@@ -44,8 +44,8 @@ export function runMode(mode: string, input: string) {
     const ingest = ingestDenoise(ingestInput);
     const modules = extractAll(ingest);
     if (mode === "EXTRACT_PHASE_1") {
-      const { "01_USER.md": a, "02_SOUL.md": b, "03_PERSONA.md": c, "04_CONTEXT.md": d, "05_MEMORY.md": e, "06_KNOWLEDGE.md": f } = modules;
-      return { "01_USER.md": a, "02_SOUL.md": b, "03_PERSONA.md": c, "04_CONTEXT.md": d, "05_MEMORY.md": e, "06_KNOWLEDGE.md": f };
+      const { "01_SUBJECT.md": a, "02_SOUL.md": b, "03_PERSONA.md": c, "04_CONTEXT.md": d, "05_MEMORY.md": e, "06_KNOWLEDGE.md": f } = modules;
+      return { "01_SUBJECT.md": a, "02_SOUL.md": b, "03_PERSONA.md": c, "04_CONTEXT.md": d, "05_MEMORY.md": e, "06_KNOWLEDGE.md": f };
     }
     const { "07_SKILL.md": a, "08_GUARDRAILS.md": b, "09_TOOLS.md": c, "10_WORKFLOW.md": d, "11_HANDOFF.md": e, "12_EVALS.md": f } = modules;
     return { "07_SKILL.md": a, "08_GUARDRAILS.md": b, "09_TOOLS.md": c, "10_WORKFLOW.md": d, "11_HANDOFF.md": e, "12_EVALS.md": f };

@@ -82,14 +82,14 @@ function resolveMemoryConflicts(entries: string[]): string[] {
 
 export function extractPhase1(ingest: IngestResult): Pick<
   CognitiveModules,
-  "01_USER.md" | "02_SOUL.md" | "03_PERSONA.md" | "04_CONTEXT.md" | "05_MEMORY.md" | "06_KNOWLEDGE.md"
+  "01_SUBJECT.md" | "02_SOUL.md" | "03_PERSONA.md" | "04_CONTEXT.md" | "05_MEMORY.md" | "06_KNOWLEDGE.md"
 > {
   const id = ingest.clusters.IDENTITY_STYLE;
   const values = ingest.clusters.PHILOSOPHY_VALUES;
   const project = ingest.clusters.PROJECT_KNOWLEDGE;
   const guards = ingest.clusters.EXECUTION_GUARDRAILS;
 
-  const user = prune(`${header("01_USER", "always_on")}
+  const subject = prune(`${header("01_SUBJECT", "always_on")}
 ## Domain Expertise
 
 ${bullets(
@@ -162,13 +162,13 @@ ${memoryEntries.map((l) => `- ${l.startsWith("[") ? l : memoryTag(l)}`).join("\n
 ## Lexicon
 
 ${bullets(
-    project.filter((l) => /cognitiveos|module|stack|typescript|python|web3/i.test(l)),
+    project.filter((l) => /cognitiveos|reversemind|mindos|module|stack|typescript|python|web3/i.test(l)),
     "[MISSING: domain lexicon]",
   )}
 `;
 
   return {
-    "01_USER.md": user,
+    "01_SUBJECT.md": subject,
     "02_SOUL.md": soul,
     "03_PERSONA.md": persona,
     "04_CONTEXT.md": context,
@@ -220,16 +220,15 @@ ${bullets(
 
   const tools = `${header("09_TOOLS")}
 - WHEN fetching a public URL → MUST CALL the SSRF-safe fetcher.
-- WHEN an X handle is provided and X_BEARER_TOKEN is set → MUST CALL the X API.
+- WHEN an X handle is provided → X timeline ingest is planned; fetch GitHub or a public URL instead.
 - WHEN chat is requested → MUST CALL the companion runtime, never a raw unguarded model.
 `;
 
   const workflow = `${header("10_WORKFLOW", "workspace")}
-1. Consent: model only the uploader's messages.
-2. Ingest and redact.
-3. Extract phases 1–2.
-4. Compile MindOS layers.
-5. HITL: user reviews traits and may delete.
+1. Perceive: consent, ingest, redact.
+2. Act: extract phases 1–2, compile MindOS layers, chat.
+3. Reflect: Cognition proposes, Consciousness gates, Soul stores.
+4. HITL: visitor reviews traits and may delete.
 `;
 
   const handoff = `${header("11_HANDOFF")}

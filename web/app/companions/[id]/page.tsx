@@ -34,15 +34,22 @@ type ChatMsg = {
 };
 
 const FILE_ORDER = [
-  "SOUL.md",
-  "PERSONA.md",
+  "WORKFLOW.md",
   "KNOWLEDGE.md",
-  "MEMORY.md",
-  "GUARDRAILS.md",
-  "CONSCIENCE.md",
+  "SKILL.md",
+  "TOOLS.md",
+  "CONTEXT.md",
+  "HANDOFF.md",
+  "EVALS.md",
   "USER.md",
+  "CONSCIENCE.md",
   "COMMITMENTS.md",
   "LESSONS.md",
+  "SUBJECT.md",
+  "SOUL.md",
+  "PERSONA.md",
+  "MEMORY.md",
+  "GUARDRAILS.md",
 ];
 
 export default function CompanionPage() {

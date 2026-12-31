@@ -5,7 +5,7 @@
   "output_contract": {
     "format": "json",
     "required_modules": [
-      "01_USER.md",
+      "01_SUBJECT.md",
       "02_SOUL.md",
       "03_PERSONA.md",
       "04_CONTEXT.md",
@@ -13,13 +13,13 @@
       "06_KNOWLEDGE.md"
     ],
     "word_budgets": {
-      "01_USER.md": 400,
+      "01_SUBJECT.md": 400,
       "02_SOUL.md": 400
     },
     "precedence_required_in_each_module": true
   },
   "must_contain": [
-    "01_USER.md",
+    "01_SUBJECT.md",
     "02_SOUL.md",
     "03_PERSONA.md",
     "04_CONTEXT.md",

@@ -1,10 +1,11 @@
 import { PRODUCT } from "../brand";
-import type {
-  CognitiveModules,
-  CompanionCompile,
-  MindOsFiles,
-  SourceKind,
-  Trait,
+import {
+  subjectModule,
+  type CognitiveModules,
+  type CompanionCompile,
+  type MindOsFiles,
+  type SourceKind,
+  type Trait,
 } from "./types";
 
 const SOURCE_WEIGHT: Record<SourceKind, { values: number; tone: number }> = {
@@ -54,20 +55,26 @@ export function compileMindOs(
   const soulLines = pickLines(modules["02_SOUL.md"]);
   const personaLines = pickLines(modules["03_PERSONA.md"]);
   const knowledgeLines = pickLines(modules["06_KNOWLEDGE.md"]);
-  const userLines = pickLines(modules["01_USER.md"]);
+  const subjectMd = subjectModule(modules);
+  const subjectLines = pickLines(subjectMd);
+  const normalized: CognitiveModules = {
+    ...modules,
+    "01_SUBJECT.md": subjectMd,
+  };
 
   const files: MindOsFiles = {
     "SOUL.md": modules["02_SOUL.md"],
     "PERSONA.md": modules["03_PERSONA.md"],
     "KNOWLEDGE.md": modules["06_KNOWLEDGE.md"],
     "MEMORY.md": modules["05_MEMORY.md"],
+    "SUBJECT.md": subjectMd,
     "USER.md": `# USER.md
 
-Theory of Mind of the person chatting with this companion. Starts thin. Reflection promotes durable facts after corroboration.
+Theory of Mind of the visitor chatting with this companion. Starts thin. Reflection promotes durable facts after corroboration.
 
 - Display name: unknown until declared.
 - Consent: the visitor built this companion and may delete it.
-- Do not treat MindOS 01_USER.md of the *subject* as this file.
+- Do not treat MindOS 01_SUBJECT.md of the *subject* as this file.
 `,
     "CONTEXT.md": modules["04_CONTEXT.md"],
     "GUARDRAILS.md": `${modules["08_GUARDRAILS.md"]}
@@ -129,17 +136,17 @@ Post-hoc corrections. Reflection writes: mistake, realised impact, testable rule
     ),
     trait(
       "domain",
-      userLines[0] || knowledgeLines[0] || "Domain unknown",
+      subjectLines[0] || knowledgeLines[0] || "Domain unknown",
       "knowledge",
       0.55,
-      userLines[0] || knowledgeLines[0] || "[MISSING: domain]",
+      subjectLines[0] || knowledgeLines[0] || "[MISSING: domain]",
       sourceKind,
     ),
   ];
 
   return {
     files,
-    modules,
+    modules: normalized,
     traits,
     disclosure: `${PRODUCT.simulationLabel}. Guessing is labelled. Guardrails override simulated views.`,
     sourceWeights: [{ kind: sourceKind, ...weight }],

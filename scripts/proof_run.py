@@ -38,7 +38,7 @@ DEFAULT_BASE_URLS = {
     "openai-compatible": "",
 }
 DEFAULT_RUNS = 2
-REPORT_MARKER = "<!-- cognitive-os-proof -->"
+REPORT_MARKER = "<!-- reverse-mind-proof -->"
 DIFF_LINE_LIMIT = 80
 OUTPUT_CHAR_LIMIT = 4000
 
@@ -365,8 +365,8 @@ def mock_output(fixture: dict, side: str) -> str:
         return json.dumps(payload, indent=2) + "\n"
     if mode == "EXTRACT_PHASE_1":
         payload = {
-            "01_USER.md": (
-                "# 01_USER\n\n"
+            "01_SUBJECT.md": (
+                "# 01_SUBJECT\n\n"
                 f"{PRECEDENCE}\n\n"
                 "- Prefer tables and rating scales over long prose.\n- NEVER use hype language.\n"
             ),
@@ -393,7 +393,7 @@ def mock_output(fixture: dict, side: str) -> str:
             "06_KNOWLEDGE.md": (
                 "# 06_KNOWLEDGE\n\n"
                 f"{PRECEDENCE}\n\n"
-                "- CognitiveOS: 12-module extraction engine.\n- Load tiers: always_on vs on_demand vs workspace.\n"
+                "- MindOS: 12-module extraction engine inside ReverseMind.\n- Load tiers: always_on vs on_demand vs workspace.\n"
             ),
         }
         if fixture_id == "extract_phase_1/contradictory_memory":

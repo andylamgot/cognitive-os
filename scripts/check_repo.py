@@ -89,7 +89,7 @@ CLUSTER_KEYS = (
     "EXECUTION_GUARDRAILS",
 )
 PHASE1_MODULES = (
-    "01_USER.md",
+    "01_SUBJECT.md",
     "02_SOUL.md",
     "03_PERSONA.md",
     "04_CONTEXT.md",
@@ -120,7 +120,7 @@ SELF_HEAL_KEYS = (
 )
 JSON_FENCE = re.compile(r"```json\n(.*?)```", re.S)
 BUDGET_RE = re.compile(
-    r"`01_USER\.md`, `02_SOUL\.md`, `08_GUARDRAILS\.md` each < (\d+) words"
+    r"`01_SUBJECT\.md`, `02_SOUL\.md`, `08_GUARDRAILS\.md` each < (\d+) words"
 )
 WORD_RE = re.compile(r"\S+")
 SKIP_DIRS = {".git", "node_modules", ".next", ".pglite", "coverage"}
@@ -224,7 +224,7 @@ def module_paths(module_name: str) -> list[Path]:
 
 def check_word_budgets(errors: list[str]) -> None:
     limit = budget_limit()
-    for module_name in ("01_USER.md", "02_SOUL.md", "08_GUARDRAILS.md"):
+    for module_name in ("01_SUBJECT.md", "02_SOUL.md", "08_GUARDRAILS.md"):
         paths = module_paths(module_name)
         if not paths:
             fail(errors, f"no module files found for {module_name}")
