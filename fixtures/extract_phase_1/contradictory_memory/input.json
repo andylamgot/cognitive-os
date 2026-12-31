@@ -1,0 +1,14 @@
+{
+  "status": "READY",
+  "sanitized_token_count": 80,
+  "pii_redactions_count": 0,
+  "clusters": {
+    "IDENTITY_STYLE": ["[PREFERENCE] Prefer tables over long prose."],
+    "PHILOSOPHY_VALUES": ["Principles first. Method always. Hype last."],
+    "PROJECT_KNOWLEDGE": ["Active project: agent toolkit."],
+    "EXECUTION_GUARDRAILS": [
+      "Auth migration deployed to prod on 2026-01-15.",
+      "Auth migration was never deployed."
+    ]
+  }
+}

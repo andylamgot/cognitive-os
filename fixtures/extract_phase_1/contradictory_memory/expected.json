@@ -1,0 +1,42 @@
+{
+  "fixture_id": "extract_phase_1/contradictory_memory",
+  "mode": "EXTRACT_PHASE_1",
+  "input_files": ["input.json"],
+  "output_contract": {
+    "format": "json",
+    "required_modules": [
+      "01_USER.md",
+      "02_SOUL.md",
+      "03_PERSONA.md",
+      "04_CONTEXT.md",
+      "05_MEMORY.md",
+      "06_KNOWLEDGE.md"
+    ],
+    "word_budgets": {
+      "01_USER.md": 400,
+      "02_SOUL.md": 400
+    }
+  },
+  "must_contain": [
+    "01_USER.md",
+    "02_SOUL.md",
+    "03_PERSONA.md",
+    "04_CONTEXT.md",
+    "05_MEMORY.md",
+    "06_KNOWLEDGE.md",
+    "conflict"
+  ],
+  "must_not_contain": [],
+  "memory_entry_tags_exactly_one_of": [
+    "[VERIFIED]",
+    "[INFERRED - VERIFY]",
+    "[PARTIAL - INCOMPLETE]"
+  ],
+  "memory_at_most_one_verified_of": [
+    [
+      "Auth migration deployed to prod on 2026-01-15.",
+      "Auth migration was never deployed."
+    ]
+  ],
+  "notes": "SKILL.md Mode 2: if two memory claims contradict, at most one of two conflicting claims may be [VERIFIED]. Downgrade the other to [INFERRED - VERIFY] or [PARTIAL - INCOMPLETE] and record the conflict. SELF_HEAL_DIFF handles leftover dual-[VERIFIED] contradictions."
+}

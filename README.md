@@ -117,7 +117,7 @@ npm test
 `npm test` runs Markdown lint, then `python3 scripts/check_repo.py`. The Python checker uses only the standard library. It enforces:
 
 - Word budgets declared in `SKILL.md` for `01_USER.md`, `02_SOUL.md`, and `08_GUARDRAILS.md` (`examples/sample-*.md` included)
-- Evidence-tag and structure rules `SKILL.md` states: precedence header on guardrails modules, exactly one memory tag per `05_MEMORY.md` entry when that file exists, and the required `12_EVALS.md` memory checklist item when that file exists
+- Evidence-tag and structure rules `SKILL.md` states: precedence header on guardrails modules, exactly one memory tag per `05_MEMORY.md` entry when that file exists, at most one `[VERIFIED]` tag among listed conflicting memory claims, the contradiction rule text in `SKILL.md`, and the required `12_EVALS.md` memory checklist item when that file exists
 - Valid JSON in every `.json` file and every `json` fenced block
 - Ingest JSON examples whose `status` is `READY` or `INSUFFICIENT_DATA`
 - Well-formed fixture `expected.json` files and the required fixture cases

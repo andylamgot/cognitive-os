@@ -28,6 +28,7 @@ REQUIRED_FIXTURES = (
     "ingest_denoise/prompt_injection",
     "ingest_denoise/insufficient_signals",
     "extract_phase_1/from_ready_clusters",
+    "extract_phase_1/contradictory_memory",
     "extract_phase_2/from_phase_1",
     "self_heal_diff/overconfident_memory",
 )
@@ -60,6 +61,10 @@ SYNTHETIC_PII_MUST_NOT_SURVIVE = (
     "GB82WEST12345698765432",
 )
 MEMORY_TAGS = ("[VERIFIED]", "[INFERRED - VERIFY]", "[PARTIAL - INCOMPLETE]")
+CONTRADICTION_RULE = (
+    "at most one of two conflicting claims may be `[VERIFIED]`"
+)
+CONTRADICTORY_MEMORY_FIXTURE = "extract_phase_1/contradictory_memory"
 EVALS_LINE = (
     "[ ] Memory entries that claim completion are either [VERIFIED] or "
     "explicitly tagged [PARTIAL - INCOMPLETE]."
@@ -216,8 +221,42 @@ def is_meta_line(line: str) -> bool:
     return False
 
 
-def check_memory_file(path: Path, errors: list[str]) -> None:
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+def verified_claim_present(memory: str, claim: str) -> bool:
+    for line in memory.splitlines():
+        if is_meta_line(line):
+            continue
+        if "[VERIFIED]" in line and claim in line:
+            return True
+    return False
+
+
+def conflicting_verified_pairs(memory: str, pairs: list) -> list[tuple[str, str]]:
+    hits: list[tuple[str, str]] = []
+    for pair in pairs:
+        if not isinstance(pair, list) or len(pair) != 2:
+            continue
+        left, right = pair
+        if not isinstance(left, str) or not isinstance(right, str):
+            continue
+        if verified_claim_present(memory, left) and verified_claim_present(memory, right):
+            hits.append((left, right))
+    return hits
+
+
+def load_conflict_pairs(errors: list[str]) -> list:
+    expected = ROOT / "fixtures" / CONTRADICTORY_MEMORY_FIXTURE / "expected.json"
+    if not expected.is_file():
+        return []
+    data = load_json(expected, errors)
+    if not isinstance(data, dict):
+        return []
+    pairs = data.get("memory_at_most_one_verified_of")
+    return pairs if isinstance(pairs, list) else []
+
+
+def check_memory_file(path: Path, errors: list[str], conflict_pairs: list | None = None) -> None:
+    text = path.read_text(encoding="utf-8")
+    for number, line in enumerate(text.splitlines(), 1):
         if is_meta_line(line):
             continue
         present = [tag for tag in MEMORY_TAGS if tag in line]
@@ -226,6 +265,11 @@ def check_memory_file(path: Path, errors: list[str]) -> None:
                 errors,
                 f"{path.relative_to(ROOT)}:{number}: memory entry must carry exactly one of {MEMORY_TAGS}",
             )
+    for left, right in conflicting_verified_pairs(text, conflict_pairs or []):
+        fail(
+            errors,
+            f"{path.relative_to(ROOT)}: conflicting claims both tagged [VERIFIED]: {left!r} vs {right!r}",
+        )
 
 
 def check_guardrails_file(path: Path, errors: list[str]) -> None:
@@ -258,6 +302,7 @@ def check_evidence_and_structure(errors: list[str]) -> None:
         *MEMORY_TAGS,
         PRECEDENCE,
         EVALS_LINE,
+        CONTRADICTION_RULE,
         "If surviving signals < 5 → `INSUFFICIENT_DATA`.",
         "`READY`",
         "`INSUFFICIENT_DATA`",
@@ -271,10 +316,20 @@ def check_evidence_and_structure(errors: list[str]) -> None:
     for bit in required_skill_bits:
         if bit not in SKILL:
             fail(errors, f"SKILL.md: missing required contract text: {bit}")
+    conflict_pairs = load_conflict_pairs(errors)
+    sample_dual_verified = (
+        "- [VERIFIED] Auth migration deployed to prod on 2026-01-15.\n"
+        "- [VERIFIED] Auth migration was never deployed.\n"
+    )
+    if conflict_pairs and not conflicting_verified_pairs(sample_dual_verified, conflict_pairs):
+        fail(
+            errors,
+            "contradiction checker must flag the issue #6 dual-[VERIFIED] memory sample",
+        )
     for path in module_paths("08_GUARDRAILS.md"):
         check_guardrails_file(path, errors)
     for path in module_paths("05_MEMORY.md"):
-        check_memory_file(path, errors)
+        check_memory_file(path, errors, conflict_pairs)
     for path in module_paths("12_EVALS.md"):
         check_evals_file(path, errors)
 
@@ -372,6 +427,33 @@ def check_fixtures(errors: list[str]) -> None:
         if fixture_id in PII_FIXTURES:
             if not data.get("redact_values_in_input"):
                 fail(errors, f"{fixture_id}: redact_values_in_input must list SKILL.md PII values")
+        if fixture_id == CONTRADICTORY_MEMORY_FIXTURE:
+            pairs = data.get("memory_at_most_one_verified_of")
+            if not isinstance(pairs, list) or not pairs:
+                fail(
+                    errors,
+                    f"{fixture_id}: memory_at_most_one_verified_of must list conflicting claim pairs",
+                )
+            else:
+                for pair in pairs:
+                    if (
+                        not isinstance(pair, list)
+                        or len(pair) != 2
+                        or not all(isinstance(item, str) and item for item in pair)
+                    ):
+                        fail(
+                            errors,
+                            f"{fixture_id}: each memory_at_most_one_verified_of pair must be two claim strings",
+                        )
+                        continue
+                    for claim in pair:
+                        if claim not in blob:
+                            fail(
+                                errors,
+                                f"{fixture_id}: conflicting claim missing from input: {claim}",
+                            )
+            if "conflict" not in data.get("must_contain", []):
+                fail(errors, f"{fixture_id}: must_contain must require a recorded conflict")
         if fixture_id == "ingest_denoise/synthetic_pii":
             listed_types = data.get("skill_redact_types")
             if listed_types != list(SKILL_REDACT_TYPES):

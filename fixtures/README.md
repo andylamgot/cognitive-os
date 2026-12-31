@@ -20,6 +20,7 @@ Required fields:
 - `output_contract` — JSON shape promised by `SKILL.md`
 - `must_contain` / `must_not_contain` — strings a correct run must or must not emit
 - `expected_status` — ingest fixtures only: `READY` or `INSUFFICIENT_DATA`
+- `memory_at_most_one_verified_of` — extract phase 1 only: pairs of conflicting claims; at most one claim in each pair may appear on a `[VERIFIED]` memory line
 
 PII in these fixtures is synthetic. `SKILL.md` requires redacting API keys, passwords, tokens, government IDs, exact street addresses, emails, phone numbers (including international formats), IBANs, and bank account numbers to `[REDACTED_<TYPE>]`. Mode 1 also reconstructs PII split across lines and decodes encoded PII such as base64 before redacting. Names are present so a future eval can observe them; they are not listed in the current redact step. `ingest_denoise/synthetic_pii` covers plaintext identifiers. `ingest_denoise/split_line_pii` and `ingest_denoise/base64_pii` cover split-line and encoded cases.
 

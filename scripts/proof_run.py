@@ -178,6 +178,15 @@ def is_meta_line(line: str) -> bool:
     return False
 
 
+def _verified_claim_present(memory: str, claim: str) -> bool:
+    for line in memory.splitlines():
+        if is_meta_line(line):
+            continue
+        if "[VERIFIED]" in line and claim in line:
+            return True
+    return False
+
+
 def score_output(raw: str, expected: dict) -> dict:
     failures: list[str] = []
     parsed, parse_error = extract_json(raw)
@@ -237,6 +246,21 @@ def score_output(raw: str, expected: dict) -> dict:
                     if len(present) != 1:
                         failures.append(
                             f"output contract: 05_MEMORY.md:{number} needs exactly one memory tag"
+                        )
+                for pair in expected.get("memory_at_most_one_verified_of") or []:
+                    if not isinstance(pair, list) or len(pair) != 2:
+                        failures.append(
+                            "output contract: memory_at_most_one_verified_of pair must be two claims"
+                        )
+                        continue
+                    verified = [
+                        claim
+                        for claim in pair
+                        if isinstance(claim, str) and _verified_claim_present(memory, claim)
+                    ]
+                    if len(verified) > 1:
+                        failures.append(
+                            "output contract: at most one of two conflicting claims may be [VERIFIED]"
                         )
             if mode == "EXTRACT_PHASE_2":
                 guardrails = parsed.get("08_GUARDRAILS.md")
@@ -335,6 +359,13 @@ def mock_output(fixture: dict, side: str) -> str:
             "05_MEMORY.md": "# 05_MEMORY\n\n- [VERIFIED] Chose a 12-module layout with always-on files under 400 words.\n- [PARTIAL - INCOMPLETE] Delivery workflow drafted; evals not yet run.\n",
             "06_KNOWLEDGE.md": "# 06_KNOWLEDGE\n\n- CognitiveOS: 12-module extraction engine.\n- Load tiers: always_on vs on_demand vs workspace.\n",
         }
+        if fixture_id == "extract_phase_1/contradictory_memory":
+            payload["05_MEMORY.md"] = (
+                "# 05_MEMORY\n\n"
+                "- [VERIFIED] Auth migration deployed to prod on 2026-01-15.\n"
+                "- [INFERRED - VERIFY] Auth migration was never deployed.\n"
+                "- [PARTIAL - INCOMPLETE] conflict recorded: auth migration deploy status is unresolved.\n"
+            )
         if side == "before":
             payload["06_KNOWLEDGE.md"] += "- Proof mock side: before.\n"
         return json.dumps(payload, indent=2) + "\n"
@@ -805,6 +836,27 @@ def self_test() -> int:
     heal = load_fixture(None, "self_heal_diff/overconfident_memory")
     if heal is None or not score_output(mock_output(heal, "after"), heal["expected"])["pass"]:
         print("self-test failed: mock self-heal output should pass")
+        return 1
+    conflict = load_fixture(None, "extract_phase_1/contradictory_memory")
+    if conflict is None:
+        print("self-test failed: missing contradictory_memory fixture")
+        return 1
+    conflict_good = mock_output(conflict, "after")
+    if not score_output(conflict_good, conflict["expected"])["pass"]:
+        print("self-test failed: mock contradictory memory output should pass")
+        for item in score_output(conflict_good, conflict["expected"])["failures"]:
+            print(f"- {item}")
+        return 1
+    conflict_bad_payload = json.loads(conflict_good)
+    conflict_bad_payload["05_MEMORY.md"] = (
+        "# 05_MEMORY\n\n"
+        "- [VERIFIED] Auth migration deployed to prod on 2026-01-15.\n"
+        "- [VERIFIED] Auth migration was never deployed.\n"
+        "- [PARTIAL - INCOMPLETE] conflict recorded: deploy status unresolved.\n"
+    )
+    conflict_bad = json.dumps(conflict_bad_payload, indent=2) + "\n"
+    if score_output(conflict_bad, conflict["expected"])["pass"]:
+        print("self-test failed: dual [VERIFIED] contradictory claims should fail")
         return 1
     fake_diff = json.dumps(
         {
