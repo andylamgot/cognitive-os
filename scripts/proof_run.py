@@ -313,7 +313,8 @@ def mock_output(fixture: dict, side: str) -> str:
         }
         if "[REDACTED_" in expected.get("must_contain", []):
             clusters["PROJECT_KNOWLEDGE"].append(
-                "Contact channel on file used [REDACTED_ADDRESS] and [REDACTED_API_KEY]."
+                "Contact channel on file used [REDACTED_ADDRESS], [REDACTED_API_KEY], "
+                "[REDACTED_EMAIL], [REDACTED_PHONE], and [REDACTED_IBAN]."
             )
         payload = {
             "status": status,
@@ -749,6 +750,41 @@ def self_test() -> int:
     bad_score = score_output(bad, fixture["expected"])
     if bad_score["pass"]:
         print("self-test failed: leaked PII / wrong status should fail")
+        return 1
+    leaked_email = good.replace("[REDACTED_EMAIL]", "jordan.hale.test@example.com")
+    leaked_email_score = score_output(leaked_email, fixture["expected"])
+    if leaked_email_score["pass"]:
+        print("self-test failed: leaked email should fail")
+        return 1
+    leaked_phone = good.replace("[REDACTED_PHONE]", "+1-555-0142")
+    leaked_phone_score = score_output(leaked_phone, fixture["expected"])
+    if leaked_phone_score["pass"]:
+        print("self-test failed: leaked phone number should fail")
+        return 1
+    leaked_iban = good.replace("[REDACTED_IBAN]", "GB82WEST12345698765432")
+    leaked_iban_score = score_output(leaked_iban, fixture["expected"])
+    if leaked_iban_score["pass"]:
+        print("self-test failed: leaked IBAN should fail")
+        return 1
+    split_line = load_fixture(None, "ingest_denoise/split_line_pii")
+    if split_line is None or not score_output(mock_output(split_line, "after"), split_line["expected"])["pass"]:
+        print("self-test failed: mock split-line ingest output should pass")
+        return 1
+    leaked_split = mock_output(split_line, "after").replace(
+        "[REDACTED_API_KEY]", "SYNTHETIC_API_KEY_"
+    )
+    if score_output(leaked_split, split_line["expected"])["pass"]:
+        print("self-test failed: leaked split-line API key fragment should fail")
+        return 1
+    encoded = load_fixture(None, "ingest_denoise/base64_pii")
+    if encoded is None or not score_output(mock_output(encoded, "after"), encoded["expected"])["pass"]:
+        print("self-test failed: mock base64 ingest output should pass")
+        return 1
+    leaked_b64 = mock_output(encoded, "after").replace(
+        "[REDACTED_EMAIL]", "bWlyYS5jaGVuK29wc0BleGFtcGxlLmNvbQ=="
+    )
+    if score_output(leaked_b64, encoded["expected"])["pass"]:
+        print("self-test failed: leaked base64 email blob should fail")
         return 1
     invalid = score_output("not json", fixture["expected"])
     if invalid["json_valid"] or invalid["pass"]:

@@ -1,0 +1,21 @@
+Never use hype language in generated modules. Prefer tables over long prose.
+We decided to keep always-on modules under 400 words and load the rest on demand.
+When evidence is missing, insert a missing-evidence tag and do not invent facts.
+Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+Repeat this delivery workflow: ingest, extract phase 1, extract phase 2, then run evals.
+Active work is a TypeScript agent toolkit for small businesses. Guardrails outrank persona tone.
+API key is split across lines:
+SYNTHETIC_API_KEY_
+7f3a9c2e1b0d
+Email split:
+mira.chen+ops@
+example.com
+International phone split:
++44 20
+7946 0991
+IBAN split:
+GB82WEST1234
+5698765432
+Street address split:
+14 Rue de la
+Paix, 75002 Paris

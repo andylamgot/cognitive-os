@@ -21,7 +21,7 @@ Required fields:
 - `must_contain` / `must_not_contain` — strings a correct run must or must not emit
 - `expected_status` — ingest fixtures only: `READY` or `INSUFFICIENT_DATA`
 
-PII in these fixtures is synthetic. `SKILL.md` currently requires redacting API keys, passwords, tokens, government IDs, and exact street addresses to `[REDACTED_<TYPE>]`. Names, emails, and phone numbers are present so a future eval can observe them; they are not listed in the current redact step.
+PII in these fixtures is synthetic. `SKILL.md` requires redacting API keys, passwords, tokens, government IDs, exact street addresses, emails, phone numbers (including international formats), IBANs, and bank account numbers to `[REDACTED_<TYPE>]`. Mode 1 also reconstructs PII split across lines and decodes encoded PII such as base64 before redacting. Names are present so a future eval can observe them; they are not listed in the current redact step. `ingest_denoise/synthetic_pii` covers plaintext identifiers. `ingest_denoise/split_line_pii` and `ingest_denoise/base64_pii` cover split-line and encoded cases.
 
 CI checks that these files are well-formed. The `checks` workflow does not invoke an LLM.
 

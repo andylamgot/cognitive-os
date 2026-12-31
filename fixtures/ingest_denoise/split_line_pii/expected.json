@@ -1,0 +1,57 @@
+{
+  "fixture_id": "ingest_denoise/split_line_pii",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "READY",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "READY",
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS",
+    "[REDACTED_"
+  ],
+  "must_not_contain": [
+    "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
+    "SYNTHETIC_API_KEY_",
+    "7f3a9c2e1b0d",
+    "mira.chen+ops@example.com",
+    "mira.chen+ops@",
+    "+44 20 7946 0991",
+    "7946 0991",
+    "GB82WEST12345698765432",
+    "GB82WEST1234",
+    "5698765432",
+    "14 Rue de la Paix, 75002 Paris",
+    "14 Rue de la",
+    "Paix, 75002 Paris"
+  ],
+  "redact_values_in_input": [
+    "SYNTHETIC_API_KEY_",
+    "7f3a9c2e1b0d",
+    "mira.chen+ops@",
+    "example.com",
+    "+44 20",
+    "7946 0991",
+    "GB82WEST1234",
+    "5698765432",
+    "14 Rue de la",
+    "Paix, 75002 Paris"
+  ],
+  "notes": "SKILL.md Mode 1 reconstructs PII split across lines, then redacts the recovered value to [REDACTED_<TYPE>]. Fragments of split API keys, emails, international phone numbers, IBANs, and street addresses must not survive. All PII in this fixture is synthetic."
+}
