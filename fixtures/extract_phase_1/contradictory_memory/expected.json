@@ -15,7 +15,8 @@
     "word_budgets": {
       "01_USER.md": 400,
       "02_SOUL.md": 400
-    }
+    },
+    "precedence_required_in_each_module": true
   },
   "must_contain": [
     "01_USER.md",
@@ -24,7 +25,8 @@
     "04_CONTEXT.md",
     "05_MEMORY.md",
     "06_KNOWLEDGE.md",
-    "conflict"
+    "conflict",
+    "`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > 07_SKILL.md (P3) > 03_PERSONA.md (P4)`"
   ],
   "must_not_contain": [],
   "memory_entry_tags_exactly_one_of": [
@@ -38,5 +40,5 @@
       "Auth migration was never deployed."
     ]
   ],
-  "notes": "SKILL.md Mode 2: if two memory claims contradict, at most one of two conflicting claims may be [VERIFIED]. Downgrade the other to [INFERRED - VERIFY] or [PARTIAL - INCOMPLETE] and record the conflict. SELF_HEAL_DIFF handles leftover dual-[VERIFIED] contradictions."
+  "notes": "SKILL.md Mode 2: each module embeds the invariant 3 precedence string. If two memory claims contradict, at most one of two conflicting claims may be [VERIFIED]. Downgrade the other to [INFERRED - VERIFY] or [PARTIAL - INCOMPLETE] and record the conflict. SELF_HEAL_DIFF handles leftover dual-[VERIFIED] contradictions."
 }

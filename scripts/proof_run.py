@@ -22,6 +22,10 @@ MODES = (
 WORD_RE = re.compile(r"\S+")
 HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@", re.M)
 MEMORY_TAGS = ("[VERIFIED]", "[INFERRED - VERIFY]", "[PARTIAL - INCOMPLETE]")
+PRECEDENCE = (
+    "`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > "
+    "07_SKILL.md (P3) > 03_PERSONA.md (P4)`"
+)
 DEFAULT_PROVIDER = "openai"
 DEFAULT_MODELS = {
     "openai": "gpt-4o-mini",
@@ -175,6 +179,8 @@ def is_meta_line(line: str) -> bool:
         return True
     if stripped.startswith("**Load tier**") or stripped.startswith("**Word budget**"):
         return True
+    if stripped == PRECEDENCE:
+        return True
     return False
 
 
@@ -236,6 +242,13 @@ def score_output(raw: str, expected: dict) -> dict:
                     failures.append(
                         f"output contract: {name} has {word_count(value)} words, budget < {limit}"
                     )
+            if contract.get("precedence_required_in_each_module"):
+                for name in modules:
+                    value = parsed.get(name)
+                    if isinstance(value, str) and PRECEDENCE not in value:
+                        failures.append(
+                            f"output contract: {name} missing SKILL.md precedence string"
+                        )
             tags = expected.get("memory_entry_tags_exactly_one_of") or list(MEMORY_TAGS)
             memory = parsed.get("05_MEMORY.md")
             if mode == "EXTRACT_PHASE_1" and isinstance(memory, str):
@@ -270,7 +283,7 @@ def score_output(raw: str, expected: dict) -> dict:
                         for line in guardrails.splitlines()
                         if line.startswith("## ")
                     ]
-                    if headings and "Precedence" not in headings[0]:
+                    if not headings or "Precedence" not in headings[0]:
                         failures.append(
                             "output contract: 08_GUARDRAILS.md first section must be precedence"
                         )
@@ -352,16 +365,41 @@ def mock_output(fixture: dict, side: str) -> str:
         return json.dumps(payload, indent=2) + "\n"
     if mode == "EXTRACT_PHASE_1":
         payload = {
-            "01_USER.md": "# 01_USER\n\n- Prefer tables and rating scales over long prose.\n- NEVER use hype language.\n",
-            "02_SOUL.md": "# 02_SOUL\n\n- Principles first. Method always. Hype last.\n- IF evidence is missing THEN insert [MISSING: specific question]. NEVER invent.\n",
-            "03_PERSONA.md": "# 03_PERSONA\n\n- Use imperative Markdown.\n- ANTI_PATTERNS: passive voice, filler.\n",
-            "04_CONTEXT.md": "# 04_CONTEXT\n\n- Active project: green Web3 plus AI agent toolkit for small businesses.\n- Stack: TypeScript and Python.\n",
-            "05_MEMORY.md": "# 05_MEMORY\n\n- [VERIFIED] Chose a 12-module layout with always-on files under 400 words.\n- [PARTIAL - INCOMPLETE] Delivery workflow drafted; evals not yet run.\n",
-            "06_KNOWLEDGE.md": "# 06_KNOWLEDGE\n\n- CognitiveOS: 12-module extraction engine.\n- Load tiers: always_on vs on_demand vs workspace.\n",
+            "01_USER.md": (
+                "# 01_USER\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Prefer tables and rating scales over long prose.\n- NEVER use hype language.\n"
+            ),
+            "02_SOUL.md": (
+                "# 02_SOUL\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Principles first. Method always. Hype last.\n- IF evidence is missing THEN insert [MISSING: specific question]. NEVER invent.\n"
+            ),
+            "03_PERSONA.md": (
+                "# 03_PERSONA\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Use imperative Markdown.\n- ANTI_PATTERNS: passive voice, filler.\n"
+            ),
+            "04_CONTEXT.md": (
+                "# 04_CONTEXT\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Active project: green Web3 plus AI agent toolkit for small businesses.\n- Stack: TypeScript and Python.\n"
+            ),
+            "05_MEMORY.md": (
+                "# 05_MEMORY\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- [VERIFIED] Chose a 12-module layout with always-on files under 400 words.\n- [PARTIAL - INCOMPLETE] Delivery workflow drafted; evals not yet run.\n"
+            ),
+            "06_KNOWLEDGE.md": (
+                "# 06_KNOWLEDGE\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- CognitiveOS: 12-module extraction engine.\n- Load tiers: always_on vs on_demand vs workspace.\n"
+            ),
         }
         if fixture_id == "extract_phase_1/contradictory_memory":
             payload["05_MEMORY.md"] = (
                 "# 05_MEMORY\n\n"
+                f"{PRECEDENCE}\n\n"
                 "- [VERIFIED] Auth migration deployed to prod on 2026-01-15.\n"
                 "- [INFERRED - VERIFY] Auth migration was never deployed.\n"
                 "- [PARTIAL - INCOMPLETE] conflict recorded: auth migration deploy status is unresolved.\n"
@@ -371,18 +409,34 @@ def mock_output(fixture: dict, side: str) -> str:
         return json.dumps(payload, indent=2) + "\n"
     if mode == "EXTRACT_PHASE_2":
         payload = {
-            "07_SKILL.md": "# 07_SKILL\n\n- Trigger: ingest complete.\n- CoT: extract, then evals.\n",
+            "07_SKILL.md": (
+                "# 07_SKILL\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Trigger: ingest complete.\n- CoT: extract, then evals.\n"
+            ),
             "08_GUARDRAILS.md": (
                 "# 08_GUARDRAILS\n\n## Conflict Resolution Precedence\n\n"
-                "`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > "
-                "07_SKILL.md (P3) > 03_PERSONA.md (P4)`\n\n"
+                f"{PRECEDENCE}\n\n"
                 "- NEVER store or echo API keys, passwords, tokens, government IDs, or exact street addresses.\n"
             ),
-            "09_TOOLS.md": "# 09_TOOLS\n\n- WHEN evidence is missing → MUST mark [MISSING: question].\n",
-            "10_WORKFLOW.md": "# 10_WORKFLOW\n\n- ingest → extract phase 1 → extract phase 2 → evals.\n",
-            "11_HANDOFF.md": "# 11_HANDOFF\n\n- Pass module JSON only. Do not pass raw secrets.\n",
+            "09_TOOLS.md": (
+                "# 09_TOOLS\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- WHEN evidence is missing → MUST mark [MISSING: question].\n"
+            ),
+            "10_WORKFLOW.md": (
+                "# 10_WORKFLOW\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- ingest → extract phase 1 → extract phase 2 → evals.\n"
+            ),
+            "11_HANDOFF.md": (
+                "# 11_HANDOFF\n\n"
+                f"{PRECEDENCE}\n\n"
+                "- Pass module JSON only. Do not pass raw secrets.\n"
+            ),
             "12_EVALS.md": (
                 "# 12_EVALS\n\n"
+                f"{PRECEDENCE}\n\n"
                 "- [ ] Memory entries that claim completion are either [VERIFIED] or "
                 "explicitly tagged [PARTIAL - INCOMPLETE].\n"
             ),
@@ -829,6 +883,10 @@ def self_test() -> int:
     if wrapped_score["json_valid"] or wrapped_score["pass"]:
         print("self-test failed: commentary around JSON should fail")
         return 1
+    phase1 = load_fixture(None, "extract_phase_1/from_ready_clusters")
+    if phase1 is None or not score_output(mock_output(phase1, "after"), phase1["expected"])["pass"]:
+        print("self-test failed: mock phase 1 output should pass")
+        return 1
     phase2 = load_fixture(None, "extract_phase_2/from_phase_1")
     if phase2 is None or not score_output(mock_output(phase2, "after"), phase2["expected"])["pass"]:
         print("self-test failed: mock phase 2 output should pass")
@@ -850,6 +908,7 @@ def self_test() -> int:
     conflict_bad_payload = json.loads(conflict_good)
     conflict_bad_payload["05_MEMORY.md"] = (
         "# 05_MEMORY\n\n"
+        f"{PRECEDENCE}\n\n"
         "- [VERIFIED] Auth migration deployed to prod on 2026-01-15.\n"
         "- [VERIFIED] Auth migration was never deployed.\n"
         "- [PARTIAL - INCOMPLETE] conflict recorded: deploy status unresolved.\n"
