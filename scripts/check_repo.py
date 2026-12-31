@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+SKILL_CHAR_LIMIT = 8000
+PACKAGED_SKILL = ROOT / "skills" / "reverse-mind" / "SKILL.md"
 MODES = (
     "INGEST_DENOISE",
     "EXTRACT_PHASE_1",
@@ -157,6 +159,25 @@ def check_ingest_status(label: str, data: object, errors: list[str]) -> None:
             errors,
             f"{label}: ingest status must be READY or INSUFFICIENT_DATA, got {status!r}",
         )
+
+
+def check_skill_pack(errors: list[str]) -> None:
+    skill_files = [path for path in iter_files((".md",)) if path.name == "SKILL.md"]
+    if not skill_files:
+        fail(errors, "SKILL.md missing")
+        return
+    for path in skill_files:
+        count = len(path.read_text(encoding="utf-8"))
+        if count > SKILL_CHAR_LIMIT:
+            fail(
+                errors,
+                f"{path.relative_to(ROOT)}: {count} characters, limit is {SKILL_CHAR_LIMIT}",
+            )
+    if not PACKAGED_SKILL.is_file():
+        fail(errors, "skills/reverse-mind/SKILL.md missing")
+        return
+    if PACKAGED_SKILL.read_text(encoding="utf-8") != SKILL:
+        fail(errors, "skills/reverse-mind/SKILL.md must match root SKILL.md")
 
 
 def check_json_examples(errors: list[str]) -> None:
@@ -526,6 +547,7 @@ def check_fixtures(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
+    check_skill_pack(errors)
     check_json_examples(errors)
     check_word_budgets(errors)
     check_evidence_and_structure(errors)

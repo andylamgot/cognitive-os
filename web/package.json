@@ -1,5 +1,5 @@
 {
-  "name": "cognitive-os-web",
+  "name": "reverse-mind",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",

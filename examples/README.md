@@ -1,6 +1,6 @@
 # Examples
 
-Sample outputs from the CognitiveOS pipeline.
+Sample outputs from the MindOS extraction pipeline used by ReverseMind.
 
 - `sample-01_USER.md` — Always-on user profile fragment
 - `sample-02_SOUL.md` — First-principles core

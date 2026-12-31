@@ -35,7 +35,7 @@ jobs:
             echo "::notice title=Proof skipped::PROOF_LLM_API_KEY is not set. Skipping LLM proof run."
             cat > proof-out/report.md <<'EOF'
           <!-- cognitive-os-proof -->
-          # CognitiveOS proof report
+          # MindOS proof report
 
           Proof skipped: repository secret `PROOF_LLM_API_KEY` is not set.
 

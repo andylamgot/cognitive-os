@@ -67,7 +67,7 @@ Theory of Mind of the person chatting with this companion. Starts thin. Reflecti
 
 - Display name: unknown until declared.
 - Consent: the visitor built this companion and may delete it.
-- Do not treat CognitiveOS 01_USER.md of the *subject* as this file.
+- Do not treat MindOS 01_USER.md of the *subject* as this file.
 `,
     "CONTEXT.md": modules["04_CONTEXT.md"],
     "GUARDRAILS.md": `${modules["08_GUARDRAILS.md"]}

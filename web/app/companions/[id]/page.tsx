@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { readApiError, readSse } from "../../../lib/client/api";
+import { PRODUCT } from "../../../lib/brand";
 
 type Trait = {
   id: string;
@@ -132,7 +133,7 @@ export default function CompanionPage() {
     <main className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-[320px_1fr_300px]">
       <aside className="paper-card h-fit rounded-3xl p-5">
         <button className="font-mono text-[11px] uppercase text-ink/50" onClick={() => router.push("/")}>
-          ← Studio
+          ← {PRODUCT.name}
         </button>
         <div className="mt-4 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +144,7 @@ export default function CompanionPage() {
           </div>
         </div>
         <p className="sim-banner mt-4 rounded-full bg-ink px-3 py-1 text-center font-mono text-[10px] uppercase text-paper">
-          AI simulation — not the real person
+          {PRODUCT.simulationLabel}
         </p>
         <p className="mt-4 text-sm text-ink/70">{companion.disclosure}</p>
         <div className="mt-6 space-y-3">

@@ -81,7 +81,7 @@ export function adaModules(): CognitiveModules {
       "workspace",
       `## Active work
 
-- CognitiveOS / MindOS companion compiler.
+- ReverseMind companion studio, powered by MindOS.
 - Stack: TypeScript, Python checks, Next.js web app.
 `,
     ),
@@ -101,8 +101,8 @@ export function adaModules(): CognitiveModules {
       "workspace",
       `## Lexicon
 
-- CognitiveOS: 12-module extraction engine.
-- MindOS: layer names for Mind, Cognition, Consciousness, Soul, Conscience.
+- ReverseMind: companion studio that compiles an @, URL, or export into chat.
+- MindOS: cognitive engine layers — Mind, Cognition, Consciousness, Soul, Conscience.
 - Memory stream: Park et al. 2023 retrieval (recency + importance + relevance).
 `,
     ),

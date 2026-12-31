@@ -29,7 +29,7 @@ function handleFromInput(raw: string): string | null {
 
 async function githubUser(login: string): Promise<PublicTrace | null> {
   const res = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`, {
-    headers: { "user-agent": "CognitiveOSCompanion/1.0", accept: "application/vnd.github+json" },
+    headers: { "user-agent": "ReverseMind/1.0", accept: "application/vnd.github+json" },
   });
   if (!res.ok) return null;
   const user = (await res.json()) as {
@@ -41,7 +41,7 @@ async function githubUser(login: string): Promise<PublicTrace | null> {
     html_url: string;
   };
   const eventsRes = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}/events/public?per_page=20`, {
-    headers: { "user-agent": "CognitiveOSCompanion/1.0", accept: "application/vnd.github+json" },
+    headers: { "user-agent": "ReverseMind/1.0", accept: "application/vnd.github+json" },
   });
   const events = eventsRes.ok ? ((await eventsRes.json()) as { type?: string; repo?: { name?: string } }[]) : [];
   const lines = [

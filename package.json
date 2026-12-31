@@ -1,7 +1,7 @@
 {
-  "name": "cognitive-os",
+  "name": "reverse-mind",
   "private": true,
-  "description": "CognitiveOS skill repo checks",
+  "description": "ReverseMind, powered by MindOS",
   "scripts": {
     "lint:md": "markdownlint-cli2",
     "check": "python3 scripts/check_repo.py",

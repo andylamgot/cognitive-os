@@ -160,7 +160,7 @@ function requestOnce(url: URL, timeoutMs: number): Promise<{ status: number; hea
       {
         method: "GET",
         timeout: timeoutMs,
-        headers: { "user-agent": "CognitiveOSCompanion/1.0", accept: "text/html,application/json,text/plain" },
+        headers: { "user-agent": "ReverseMind/1.0", accept: "text/html,application/json,text/plain" },
         lookup: (hostname, _options, callback) => {
           void dnsLookup(hostname, { all: true, verbatim: true })
             .then((rows) => {

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { readApiError, readSse } from "../lib/client/api";
+import { LAYERS, PRODUCT } from "../lib/brand";
 
 type CompanionCard = {
   id: string;
@@ -88,14 +89,13 @@ export default function HomePage() {
     <main className="mx-auto max-w-5xl px-6 py-10">
       <header className="flex items-start justify-between gap-6">
         <div>
-          <p className="sim-banner font-mono text-[11px] uppercase text-copper">CognitiveOS · MindOS layers</p>
-          <h1 className="mt-3 font-serif text-5xl leading-tight tracking-tight">
-            Companion from a URL, an @handle, or a chat export.
-          </h1>
+          <p className="sim-banner font-mono text-[11px] uppercase text-copper">{PRODUCT.poweredBy}</p>
+          <h1 className="mt-3 font-serif text-5xl leading-tight tracking-tight">{PRODUCT.tagline}</h1>
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink/75">
-            Public traces for voice. Private exports for conscience signals. Everything runs through PII
-            scrubbing, denoising, and the 12-module extraction engine. The result is an auditable
-            simulation — never the real person.
+            Compile a public URL, an @handle, or a chat export into an auditable companion. Public
+            traces for voice. Private exports for conscience signals. Everything runs through PII
+            scrubbing, denoising, and the MindOS 12-module engine. The result is a simulation — never
+            the real person.
           </p>
         </div>
         <div className="hidden min-w-44 paper-card rounded-2xl p-4 text-sm sm:block">
@@ -107,16 +107,10 @@ export default function HomePage() {
       </header>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-5">
-        {[
-          ["Mind", "Runtime loop"],
-          ["Cognition", "12 modules"],
-          ["Consciousness", "Evals + context"],
-          ["Soul", "SOUL / PERSONA"],
-          ["Conscience", "Me / you / limits"],
-        ].map(([title, sub]) => (
-          <div key={title} className="paper-card rounded-2xl px-4 py-3">
-            <p className="font-serif text-lg">{title}</p>
-            <p className="font-mono text-[11px] uppercase text-ink/50">{sub}</p>
+        {LAYERS.map((layer) => (
+          <div key={layer.id} className="paper-card rounded-2xl px-4 py-3">
+            <p className="font-serif text-lg">{layer.label}</p>
+            <p className="font-mono text-[11px] uppercase text-ink/50">{layer.subtitle}</p>
           </div>
         ))}
       </section>

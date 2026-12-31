@@ -1,8 +1,11 @@
-/** Central product naming. Rename here to rebrand the companion app (e.g. to MindOS). */
+/** Central product naming. ReverseMind is the product; MindOS is the cognitive engine. */
 export const PRODUCT = {
-  name: "CognitiveOS",
-  alias: "MindOS",
-  tagline: "Drop a URL, an @handle, or a chat export. Get an auditable companion.",
+  name: "ReverseMind",
+  engine: "MindOS",
+  slug: "reverse-mind",
+  handle: "@reverseMind",
+  tagline: "Drop an @. Meet their mind.",
+  poweredBy: "ReverseMind, powered by MindOS",
   simulationLabel: "AI simulation — not the real person",
   ownerLine: "Build, ship, train.",
 } as const;
