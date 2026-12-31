@@ -19,3 +19,5 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm test
+      - run: npm ci --prefix web
+      - run: npm test --prefix web

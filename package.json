@@ -7,7 +7,9 @@
     "check": "python3 scripts/check_repo.py",
     "proof:self-test": "python3 scripts/proof_run.py --self-test",
     "proof:mock": "python3 scripts/proof_run.py --mock --compare --base HEAD --head HEAD",
-    "test": "npm run lint:md && npm run check && npm run proof:self-test"
+    "test": "npm run lint:md && npm run check && npm run proof:self-test",
+    "test:web": "npm --prefix web test",
+    "dev": "npm --prefix web run dev"
   },
   "devDependencies": {
     "markdownlint-cli2": "0.25.0"

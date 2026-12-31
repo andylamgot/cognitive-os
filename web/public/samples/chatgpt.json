@@ -1,0 +1,35 @@
+{
+  "conversations": [
+    {
+      "title": "Values",
+      "mapping": {
+        "1": {
+          "message": {
+            "author": { "role": "user" },
+            "content": {
+              "parts": [
+                "I value user agency first, then truth-seeking, then shipping usable tools. Never invent when evidence is missing."
+              ]
+            }
+          }
+        },
+        "2": {
+          "message": {
+            "author": { "role": "assistant" },
+            "content": { "parts": ["Understood."] }
+          }
+        },
+        "3": {
+          "message": {
+            "author": { "role": "user" },
+            "content": {
+              "parts": [
+                "Prefer tables and rating scales over long prose. Ban hype. After ingest, run extract phase 1, then extract phase 2, then evals. After ingest, run extract phase 1, then extract phase 2, then evals."
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

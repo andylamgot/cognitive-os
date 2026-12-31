@@ -121,7 +121,7 @@ BUDGET_RE = re.compile(
     r"`01_USER\.md`, `02_SOUL\.md`, `08_GUARDRAILS\.md` each < (\d+) words"
 )
 WORD_RE = re.compile(r"\S+")
-SKIP_DIRS = {".git", "node_modules"}
+SKIP_DIRS = {".git", "node_modules", ".next", ".pglite", "coverage"}
 
 
 def fail(errors: list[str], message: str) -> None:

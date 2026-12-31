@@ -1,4 +1,8 @@
 node_modules/
 proof-out/
 proof-out-*/
+web/.next/
+web/.pglite/
+web/.turbo/
+*.tsbuildinfo
 
