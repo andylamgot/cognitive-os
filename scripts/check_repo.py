@@ -90,7 +90,7 @@ def iter_files(suffixes: tuple[str, ...]) -> list[Path]:
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_DIRS for part in path.parts):
+        if any(part in SKIP_DIRS or part.startswith("proof-out") for part in path.parts):
             continue
         if path.suffix.lower() in suffixes:
             files.append(path)
