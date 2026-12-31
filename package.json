@@ -5,7 +5,9 @@
   "scripts": {
     "lint:md": "markdownlint-cli2",
     "check": "python3 scripts/check_repo.py",
-    "test": "npm run lint:md && npm run check"
+    "proof:self-test": "python3 scripts/proof_run.py --self-test",
+    "proof:mock": "python3 scripts/proof_run.py --mock --compare --base HEAD --head HEAD",
+    "test": "npm run lint:md && npm run check && npm run proof:self-test"
   },
   "devDependencies": {
     "markdownlint-cli2": "0.25.0"

@@ -123,6 +123,8 @@ npm test
 
 Fixtures live under `fixtures/<mode>/<case>/`. Each case has input files plus `expected.json`, which lists strings a correct run must contain or must not contain. See `fixtures/README.md`.
 
+The `proof` workflow can run those fixtures against `SKILL.md` with an LLM and post a before/after report. It needs the `PROOF_LLM_API_KEY` secret. Without that secret it skips. Local mock: `python3 scripts/proof_run.py --mock`.
+
 ## License
 
 MIT — build, ship, train.

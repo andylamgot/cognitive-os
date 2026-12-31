@@ -23,4 +23,29 @@ Required fields:
 
 PII in these fixtures is synthetic. `SKILL.md` currently requires redacting API keys, passwords, tokens, government IDs, and exact street addresses to `[REDACTED_<TYPE>]`. Names, emails, and phone numbers are present so a future eval can observe them; they are not listed in the current redact step.
 
-CI checks that these files are well-formed. It does not invoke an LLM.
+CI checks that these files are well-formed. The `checks` workflow does not invoke an LLM.
+
+## Proof runner
+
+`scripts/proof_run.py` runs each fixture against `SKILL.md` with an LLM, saves raw output under `proof-out/`, and scores `must_contain`, `must_not_contain`, JSON validity, and the output contract. LLM output is nondeterministic, so each fixture runs `PROOF_RUNS` times (default `2`) and the report shows pass rate.
+
+Local mock or dry-run, no API key:
+
+```bash
+python3 scripts/proof_run.py --self-test
+python3 scripts/proof_run.py --dry-run --compare --base origin/main --head HEAD
+python3 scripts/proof_run.py --mock --compare --base origin/main --head HEAD
+```
+
+Live run:
+
+```bash
+export PROOF_LLM_API_KEY=...
+export PROOF_LLM_PROVIDER=openai
+export PROOF_LLM_MODEL=gpt-4o-mini
+python3 scripts/proof_run.py --compare --base origin/main --head HEAD
+```
+
+`PROOF_LLM_PROVIDER` may be `openai`, `anthropic`, or `openai-compatible`. `openai-compatible` also needs `PROOF_LLM_BASE_URL`. Optional: `PROOF_LLM_MODEL`, `PROOF_RUNS`.
+
+GitHub Actions secret name: `PROOF_LLM_API_KEY`. Optional repository variables: `PROOF_LLM_PROVIDER`, `PROOF_LLM_MODEL`, `PROOF_LLM_BASE_URL`, `PROOF_RUNS`. The `proof` workflow runs on pull requests that touch `SKILL.md`, `examples/`, or `fixtures/`. If the secret is missing, the workflow skips with a notice and does not fail.

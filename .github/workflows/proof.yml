@@ -1,0 +1,95 @@
+name: proof
+
+on:
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "examples/**"
+      - "fixtures/**"
+      - "scripts/proof_run.py"
+      - ".github/workflows/proof.yml"
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for proof API key
+        id: key
+        env:
+          PROOF_LLM_API_KEY: ${{ secrets.PROOF_LLM_API_KEY }}
+        run: |
+          mkdir -p proof-out
+          if [ -z "$PROOF_LLM_API_KEY" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Proof skipped::PROOF_LLM_API_KEY is not set. Skipping LLM proof run."
+            cat > proof-out/report.md <<'EOF'
+          <!-- cognitive-os-proof -->
+          # CognitiveOS proof report
+
+          Proof skipped: repository secret `PROOF_LLM_API_KEY` is not set.
+
+          Add that secret to run fixture proof on pull requests. The `checks` workflow does not need this secret.
+          EOF
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run before/after proof
+        id: run
+        if: steps.key.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          PROOF_LLM_API_KEY: ${{ secrets.PROOF_LLM_API_KEY }}
+          PROOF_LLM_PROVIDER: ${{ vars.PROOF_LLM_PROVIDER }}
+          PROOF_LLM_MODEL: ${{ vars.PROOF_LLM_MODEL }}
+          PROOF_LLM_BASE_URL: ${{ vars.PROOF_LLM_BASE_URL }}
+          PROOF_RUNS: ${{ vars.PROOF_RUNS }}
+        run: |
+          python3 scripts/proof_run.py --compare \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head "${{ github.event.pull_request.head.sha }}" \
+            --out proof-out
+      - name: Upload proof outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-outputs
+          path: proof-out/
+          if-no-files-found: warn
+      - name: Post or update proof comment
+        if: always() && github.event.pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f proof-out/report.md ]; then
+            echo "No proof report to post."
+            exit 0
+          fi
+          body_file="$(mktemp)"
+          {
+            cat proof-out/report.md
+            echo
+            echo "Artifacts: proof-outputs from this workflow run."
+          } > "$body_file"
+          existing="$(gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" --paginate --jq '.[] | select(.body | contains("<!-- cognitive-os-proof -->")) | .id' | tail -n 1)"
+          payload="$(jq -n --rawfile body "$body_file" '{body:$body}')"
+          if [ -n "$existing" ]; then
+            printf '%s' "$payload" | gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${existing}" --input - >/dev/null
+          else
+            printf '%s' "$payload" | gh api --method POST "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" --input - >/dev/null
+          fi
+      - name: Fail if live proof runner failed
+        if: steps.key.outputs.skip != 'true' && steps.run.outcome == 'failure'
+        run: |
+          echo "Proof runner failed. See the PR comment and proof-outputs artifact."
+          exit 1
