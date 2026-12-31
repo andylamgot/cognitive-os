@@ -1,8 +1,10 @@
 import { requireViewer, jsonHeaders } from "../../../../../lib/auth";
 import { addMessage, getCompanion, listMemories, listMessages, touchMemories } from "../../../../../lib/store";
 import { replyAsCompanion } from "../../../../../lib/companion/runtime";
+import { enforceRateLimit } from "../../../../../lib/rateLimit";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 function sse(event: string, data: unknown): string {
   return `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -17,6 +19,11 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const body = (await request.json()) as { text?: string };
   const text = (body.text ?? "").trim();
   if (!text) return Response.json({ error: "empty" }, { status: 400, headers: jsonHeaders() });
+  if (text.length > 4000) {
+    return Response.json({ error: "Message is too long." }, { status: 400, headers: jsonHeaders() });
+  }
+  const limited = await enforceRateLimit(identity.sub, "chat");
+  if (limited) return limited;
 
   const stream = new ReadableStream({
     async start(controller) {

@@ -5,6 +5,7 @@ import { parseUpload } from "../../../../lib/ingest/parsers";
 import { runPipeline } from "../../../../lib/engine/pipeline";
 import { adaCompile, adaMemories, ADA_AVATAR, ADA_HANDLE, ADA_NAME } from "../../../../lib/demo/ada";
 import { addLog, addMemories, addMessage, insertCompanion } from "../../../../lib/store";
+import { enforceRateLimit } from "../../../../lib/rateLimit";
 import type { NormalizedMessage, SourceKind } from "../../../../lib/engine/types";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,8 @@ function sse(event: string, data: unknown): string {
 export async function POST(request: Request) {
   const identity = await requireViewer(request);
   if (identity instanceof Response) return identity;
+  const limited = await enforceRateLimit(identity.sub, "build");
+  if (limited) return limited;
 
   const form = await request.formData();
   const demo = form.get("demo") === "1";

@@ -1,6 +1,7 @@
 import { requireViewer, jsonHeaders } from "../../../../../lib/auth";
 import { addMemories, appendFile, getCompanion, listMemories } from "../../../../../lib/store";
 import { reflect } from "../../../../../lib/memory/reflect";
+import { enforceRateLimit } from "../../../../../lib/rateLimit";
 import { randomUUID } from "node:crypto";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,8 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const { id } = await ctx.params;
   const companion = await getCompanion(id, identity.sub);
   if (!companion) return Response.json({ error: "not found" }, { status: 404, headers: jsonHeaders() });
+  const limited = await enforceRateLimit(identity.sub, "chat");
+  if (limited) return limited;
   const memories = await listMemories(id);
   const result = reflect(memories, memories);
   const stored = result.insights.map((ins) => ({ ...ins, id: randomUUID() }));

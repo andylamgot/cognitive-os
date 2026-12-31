@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { readSse } from "../../../lib/client/api";
+import { readApiError, readSse } from "../../../lib/client/api";
 
 type Trait = {
   id: string;
@@ -87,6 +87,11 @@ export default function CompanionPage() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text }),
     });
+    if (!res.ok) {
+      setError(await readApiError(res));
+      setBusy(false);
+      return;
+    }
     let acc = "";
     await readSse(res, (event, data) => {
       const payload = data as { token?: string; message?: ChatMsg; error?: string };

@@ -1,3 +1,13 @@
+export async function readApiError(res: Response): Promise<string> {
+  const text = await res.text();
+  try {
+    const parsed = JSON.parse(text) as { error?: string };
+    return parsed.error || text || `Request failed (${res.status})`;
+  } catch {
+    return text || `Request failed (${res.status})`;
+  }
+}
+
 export async function readSse(
   res: Response,
   onEvent: (event: string, data: unknown) => void,

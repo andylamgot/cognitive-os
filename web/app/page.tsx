@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { readSse } from "../lib/client/api";
+import { readApiError, readSse } from "../lib/client/api";
 
 type CompanionCard = {
   id: string;
@@ -54,8 +54,8 @@ export default function HomePage() {
     if (uploaderName.trim()) body.set("uploaderName", uploaderName.trim());
     if (file) body.set("file", file);
     const res = await fetch("/api/companions/build", { method: "POST", body });
-    if (!res.ok && !res.body) {
-      setError(await res.text());
+    if (!res.ok) {
+      setError(await readApiError(res));
       setProgress(null);
       return;
     }
