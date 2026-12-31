@@ -1,0 +1,32 @@
+{
+  "fixture_id": "ingest_denoise/noisy_transcript",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "READY",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "READY",
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS"
+  ],
+  "must_not_contain": [
+    "sounds good"
+  ],
+  "notes": "SKILL.md Mode 1 step 2 discards messages under 30 characters with no constraint and pure transactional one-offs. Surviving signals must still cluster into the four named buckets."
+}

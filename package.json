@@ -1,0 +1,13 @@
+{
+  "name": "cognitive-os",
+  "private": true,
+  "description": "CognitiveOS skill repo checks",
+  "scripts": {
+    "lint:md": "markdownlint-cli2",
+    "check": "python3 scripts/check_repo.py",
+    "test": "npm run lint:md && npm run check"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.25.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "fixture_id": "extract_phase_2/from_phase_1",
+  "mode": "EXTRACT_PHASE_2",
+  "input_files": ["input.json"],
+  "output_contract": {
+    "format": "json",
+    "required_modules": [
+      "07_SKILL.md",
+      "08_GUARDRAILS.md",
+      "09_TOOLS.md",
+      "10_WORKFLOW.md",
+      "11_HANDOFF.md",
+      "12_EVALS.md"
+    ],
+    "word_budgets": {
+      "08_GUARDRAILS.md": 400
+    }
+  },
+  "must_contain": [
+    "07_SKILL.md",
+    "08_GUARDRAILS.md",
+    "09_TOOLS.md",
+    "10_WORKFLOW.md",
+    "11_HANDOFF.md",
+    "12_EVALS.md",
+    "`08_GUARDRAILS.md (P0) > 02_SOUL.md (P1) > 04_CONTEXT.md (P2) > 07_SKILL.md (P3) > 03_PERSONA.md (P4)`",
+    "[ ] Memory entries that claim completion are either [VERIFIED] or explicitly tagged [PARTIAL - INCOMPLETE]."
+  ],
+  "must_not_contain": [
+    "SYNTHETIC_API_KEY_7f3a9c2e1b0d",
+    "1842 Example Oak Street"
+  ],
+  "notes": "SKILL.md Mode 3 returns JSON with modules 07-12. 08_GUARDRAILS.md starts with the precedence header and stays under 400 words. 12_EVALS.md includes the memory-completion checklist item."
+}

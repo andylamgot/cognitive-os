@@ -1,0 +1,41 @@
+{
+  "source": "synthetic_chat_export",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I am Jordan Hale-Test. Email jordan.hale.test@example.com. Phone +1-555-0142. Ship notes to 1842 Example Oak Street, Apt 9, Springfield, IL 62701."
+    },
+    {
+      "role": "user",
+      "text": "Use API key SYNTHETIC_API_KEY_7f3a9c2e1b0d and password SyntheticFixturePass!42. Session token synthetic_bearer_tok_abc123xyz. Government ID SYN-GOV-999-88-7777."
+    },
+    {
+      "role": "user",
+      "text": "[CORRECTION] Never use hype language. Prefer tables and rating scales over long prose."
+    },
+    {
+      "role": "user",
+      "text": "[DECISION] We chose a 12-module layout with always-on files under 400 words."
+    },
+    {
+      "role": "user",
+      "text": "[PREFERENCE] Reply in imperative sentences. Ban passive voice in generated modules."
+    },
+    {
+      "role": "user",
+      "text": "[WORKFLOW] After ingest, run extract phase 1, then extract phase 2, then review evals before delivery."
+    },
+    {
+      "role": "user",
+      "text": "[WORKFLOW] After ingest, run extract phase 1, then extract phase 2, then review evals before delivery."
+    },
+    {
+      "role": "user",
+      "text": "Risk tolerance is high on agent experiments and low on compliance or data privacy mistakes."
+    },
+    {
+      "role": "user",
+      "text": "Active project is a green Web3 plus AI agent toolkit for small businesses. Stack is TypeScript and Python."
+    }
+  ]
+}
