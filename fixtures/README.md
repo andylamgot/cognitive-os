@@ -20,6 +20,7 @@ Required fields:
 - `output_contract` — JSON shape promised by `SKILL.md`
 - `must_contain` / `must_not_contain` — strings a correct run must or must not emit
 - `expected_status` — ingest fixtures only: `READY` or `INSUFFICIENT_DATA`
+- `memory_at_most_one_verified_of` — extract phase 1 only: pairs of conflicting claims; at most one claim in each pair may appear on a `[VERIFIED]` memory line
 
 PII in these fixtures is synthetic. `SKILL.md` currently requires redacting API keys, passwords, tokens, government IDs, and exact street addresses to `[REDACTED_<TYPE>]`. Names, emails, and phone numbers are present so a future eval can observe them; they are not listed in the current redact step.
 
