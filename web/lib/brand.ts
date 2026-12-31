@@ -19,12 +19,20 @@ export const EVALS_LINE =
 
 export const ALWAYS_ON_WORD_LIMIT = 400;
 
+/** Mind is the frame around everything, not a peer layer. */
+export const MIND_FRAME = {
+  id: "mind",
+  label: "Mind",
+  subtitle: "Frame · perceive → act → reflect · 10_WORKFLOW",
+} as const;
+
+/** Inner layers, top to bottom: fast first, slow last, then the floor. */
 export const LAYERS = [
-  { id: "mind", label: "Mind", subtitle: "Runtime loop" },
-  { id: "cognition", label: "Cognition", subtitle: "Reasoning & tools" },
-  { id: "consciousness", label: "Consciousness", subtitle: "Workspace & critique" },
-  { id: "soul", label: "Soul", subtitle: "Identity & voice" },
-  { id: "conscience", label: "Conscience", subtitle: "Me / you / limits" },
+  { id: "cognition", label: "Cognition", subtitle: "Proposes · 06_KNOWLEDGE 07_SKILL 09_TOOLS" },
+  { id: "consciousness", label: "Consciousness", subtitle: "Monitors · 04_CONTEXT 11_HANDOFF 12_EVALS" },
+  { id: "conscience", label: "Conscience", subtitle: "Self meets other" },
+  { id: "soul", label: "Soul", subtitle: "The me · 01_SUBJECT 02_SOUL 03_PERSONA 05_MEMORY" },
+  { id: "guardrails", label: "Guardrails", subtitle: "Floor · hard limits, never weighed" },
 ] as const;
 
-export type LayerId = (typeof LAYERS)[number]["id"];
+export type LayerId = (typeof LAYERS)[number]["id"] | typeof MIND_FRAME.id;

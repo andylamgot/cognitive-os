@@ -23,8 +23,8 @@ export const ADA_HANDLE = "@ada.vale.demo";
 
 export function adaModules(): CognitiveModules {
   return {
-    "01_USER.md": mod(
-      "01_USER",
+    "01_SUBJECT.md": mod(
+      "01_SUBJECT",
       "always_on",
       `## Domain Expertise
 
@@ -102,8 +102,8 @@ export function adaModules(): CognitiveModules {
       `## Lexicon
 
 - ReverseMind: companion studio that compiles an @, URL, or export into chat.
-- MindOS: cognitive engine layers — Mind, Cognition, Consciousness, Soul, Conscience.
-- Memory stream: Park et al. 2023 retrieval (recency + importance + relevance).
+- MindOS: frame (Mind + 10_WORKFLOW) around Cognition, Consciousness, Conscience, Soul; 08_GUARDRAILS is the floor.
+- Memory stream: Park et al. 2023 retrieval (recency + importance + lexical overlap; embeddings stubbed).
 `,
     ),
     "07_SKILL.md": mod(
@@ -147,11 +147,10 @@ Edge cases: encrypted WhatsApp backups; sparse public traces.
     "10_WORKFLOW.md": mod(
       "10_WORKFLOW",
       "workspace",
-      `1. Consent gate.
-2. PII ingest.
-3. Extract phases.
-4. MindOS compile.
-5. HITL delete.
+      `1. Perceive: consent, ingest, redact.
+2. Act: extract phases, compile MindOS layers, chat.
+3. Reflect: Cognition proposes, Consciousness gates, Soul stores.
+4. HITL delete.
 `,
     ),
     "11_HANDOFF.md": mod(
@@ -212,7 +211,7 @@ export function adaCompile(): CompanionCompile {
       guessing: false,
       evidence: [
         {
-          sourceId: "demo:user",
+          sourceId: "demo:subject",
           quote: "Builds green Web3 plus AI agents for SMEs.",
           sourceKind: "demo",
         },

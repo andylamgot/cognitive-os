@@ -168,8 +168,30 @@ test("MindOS compile maps modules", () => {
   );
   const compiled = compileMindOs(extractAll(ingest), "ai_chat", "Jordan");
   assert.ok(compiled.files["SOUL.md"].includes("02_SOUL") || compiled.files["SOUL.md"].includes("Principles"));
+  assert.ok(compiled.files["SUBJECT.md"].includes("01_SUBJECT"));
+  assert.ok(compiled.files["USER.md"].includes("visitor"));
+  assert.ok(compiled.files["USER.md"].includes("01_SUBJECT.md"));
   assert.ok(compiled.files["CONSCIENCE.md"].includes("Grey-area"));
   assert.ok(compiled.files["GUARDRAILS.md"].includes("AI simulation"));
+  assert.ok(compiled.files["WORKFLOW.md"].includes("Perceive") || compiled.files["WORKFLOW.md"].includes("reflect"));
   assert.ok(compiled.sourceWeights[0].values > compiled.sourceWeights[0].tone);
   assert.ok(compiled.traits.every((t) => t.evidence.length));
+  assert.ok(compiled.modules["01_SUBJECT.md"]);
+});
+
+test("legacy 01_USER.md alias compiles as 01_SUBJECT.md", () => {
+  const ingest = ingestDenoise(
+    readFileSync(join(root, "fixtures/extract_phase_1/from_ready_clusters/input.json"), "utf8"),
+  );
+  const modules = extractAll(ingest);
+  const subject = modules["01_SUBJECT.md"];
+  const rest = { ...modules };
+  rest["01_SUBJECT.md"] = "";
+  const compiled = compileMindOs(
+    { ...rest, "01_USER.md": subject },
+    "demo",
+    "Ada",
+  );
+  assert.ok(compiled.files["SUBJECT.md"].includes("Domain") || compiled.files["SUBJECT.md"].length > 20);
+  assert.equal(compiled.modules["01_SUBJECT.md"], subject);
 });

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { readApiError, readSse } from "../lib/client/api";
-import { LAYERS, PRODUCT } from "../lib/brand";
+import { LAYERS, MIND_FRAME, PRODUCT } from "../lib/brand";
 
 type CompanionCard = {
   id: string;
@@ -106,9 +106,27 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="mt-10 grid gap-4 sm:grid-cols-5">
-        {LAYERS.map((layer) => (
-          <div key={layer.id} className="paper-card rounded-2xl px-4 py-3">
+      <section className="paper-card mt-10 rounded-3xl p-4 md:p-5">
+        <div className="rounded-2xl border border-ink/10 bg-paper2/60 px-4 py-3">
+          <p className="font-serif text-lg">{MIND_FRAME.label}</p>
+          <p className="font-mono text-[11px] uppercase text-ink/50">{MIND_FRAME.subtitle}</p>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {LAYERS.filter((layer) => layer.id === "cognition" || layer.id === "consciousness").map((layer) => (
+            <div key={layer.id} className="rounded-2xl border border-ink/10 px-4 py-3">
+              <p className="font-serif text-lg">{layer.label}</p>
+              <p className="font-mono text-[11px] uppercase text-ink/50">{layer.subtitle}</p>
+            </div>
+          ))}
+        </div>
+        {LAYERS.filter((layer) => layer.id === "conscience" || layer.id === "soul").map((layer) => (
+          <div key={layer.id} className="mt-3 rounded-2xl border border-ink/10 px-4 py-3">
+            <p className="font-serif text-lg">{layer.label}</p>
+            <p className="font-mono text-[11px] uppercase text-ink/50">{layer.subtitle}</p>
+          </div>
+        ))}
+        {LAYERS.filter((layer) => layer.id === "guardrails").map((layer) => (
+          <div key={layer.id} className="mt-3 rounded-2xl border-2 border-ink/30 bg-ink/[0.03] px-4 py-3">
             <p className="font-serif text-lg">{layer.label}</p>
             <p className="font-mono text-[11px] uppercase text-ink/50">{layer.subtitle}</p>
           </div>

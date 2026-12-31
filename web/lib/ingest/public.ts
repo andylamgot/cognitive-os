@@ -61,7 +61,7 @@ async function githubUser(login: string): Promise<PublicTrace | null> {
       source: user.html_url,
       sourceKind: "public_trace" as const,
     })),
-    note: "Public GitHub traces only. Performative; low confidence for ranked values.",
+    note: "Public GitHub traces only. X timeline ingest is planned. Performative; low confidence for ranked values.",
   };
 }
 

@@ -2,10 +2,10 @@
 
 Sample outputs from the MindOS extraction pipeline used by ReverseMind.
 
-- `sample-01_USER.md` — Always-on user profile fragment
+- `sample-01_SUBJECT.md` — Always-on subject profile (the modelled person; not runtime `USER.md`)
 - `sample-02_SOUL.md` — First-principles core
-- `sample-08_GUARDRAILS.md` — Precedence + redlines
-- `sample-CONSCIENCE.md` — Grey-area deliberation rubric
+- `sample-08_GUARDRAILS.md` — Precedence + redlines (the floor; never weighed)
+- `sample-CONSCIENCE.md` — Grey-area deliberation rubric (self meets other)
 - `sample-COMMITMENTS.md` — Promises ledger
 - `sample-LESSONS.md` — Post-hoc corrections
 

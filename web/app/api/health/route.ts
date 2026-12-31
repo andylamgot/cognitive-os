@@ -8,7 +8,7 @@ export async function GET() {
     {
       product: PRODUCT,
       llm: llmStatus(),
-      xApi: Boolean(process.env.X_BEARER_TOKEN?.trim()),
+      xTimelineIngest: "planned",
     },
     { headers: { "cache-control": "private, no-store" } },
   );

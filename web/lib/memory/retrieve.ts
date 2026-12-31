@@ -36,6 +36,7 @@ function minMax(values: number[]): number[] {
   return values.map((v) => (v - min) / (max - min));
 }
 
+/** Recency + importance + lexical overlap. Embeddings are stubbed, so cosine is unused. */
 export function retrieveMemories(
   memories: MemoryRecord[],
   query: string,
@@ -50,6 +51,8 @@ export function retrieveMemories(
   });
   const importanceRaw = memories.map((m) => m.importance / 10);
   const relevanceRaw = memories.map((m) => {
+    // Embeddings are stubbed: no query vector is passed, so cosine is 0.
+    // Relevance is lexical overlap until vectors land.
     const semantic = cosine(m.embedding, undefined);
     const lex = overlap(qTokens, tokenize(m.body));
     return Math.max(semantic, lex);

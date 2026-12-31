@@ -34,7 +34,7 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "::notice title=Proof skipped::PROOF_LLM_API_KEY is not set. Skipping LLM proof run."
             cat > proof-out/report.md <<'EOF'
-          <!-- cognitive-os-proof -->
+          <!-- reverse-mind-proof -->
           # MindOS proof report
 
           Proof skipped: repository secret `PROOF_LLM_API_KEY` is not set.
@@ -81,7 +81,7 @@ jobs:
             echo
             echo "Artifacts: proof-outputs from this workflow run."
           } > "$body_file"
-          existing="$(gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" --paginate --jq '.[] | select(.body | contains("<!-- cognitive-os-proof -->")) | .id' | tail -n 1)"
+          existing="$(gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" --paginate --jq '.[] | select(.body | contains("<!-- reverse-mind-proof -->") or contains("<!-- cognitive-os-proof -->")) | .id' | tail -n 1)"
           payload="$(jq -n --rawfile body "$body_file" '{body:$body}')"
           if [ -n "$existing" ]; then
             printf '%s' "$payload" | gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${existing}" --input - >/dev/null

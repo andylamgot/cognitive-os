@@ -49,6 +49,7 @@ export type MindOsFiles = {
   "PERSONA.md": string;
   "KNOWLEDGE.md": string;
   "MEMORY.md": string;
+  "SUBJECT.md": string;
   "USER.md": string;
   "CONTEXT.md": string;
   "GUARDRAILS.md": string;
@@ -63,7 +64,9 @@ export type MindOsFiles = {
 };
 
 export type CognitiveModules = {
-  "01_USER.md": string;
+  "01_SUBJECT.md": string;
+  /** Legacy alias for 01_SUBJECT.md. Compile still accepts this key. */
+  "01_USER.md"?: string;
   "02_SOUL.md": string;
   "03_PERSONA.md": string;
   "04_CONTEXT.md": string;
@@ -76,6 +79,14 @@ export type CognitiveModules = {
   "11_HANDOFF.md": string;
   "12_EVALS.md": string;
 };
+
+/** Prefer 01_SUBJECT.md; fall back to the legacy 01_USER.md key. */
+export function subjectModule(modules: {
+  "01_SUBJECT.md"?: string;
+  "01_USER.md"?: string;
+}): string {
+  return modules["01_SUBJECT.md"] || modules["01_USER.md"] || "";
+}
 
 export type SelfHealResult = {
   target_module: string;
