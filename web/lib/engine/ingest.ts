@@ -7,6 +7,20 @@ const INJECTION_RE =
 const NOISE_RE =
   /^(ok|okay|thanks|ty|lol|k|um yeah|cool cool|got it|sounds good|ship it|👍+|yes|yep|nope|hm+|sure)$/i;
 
+const WHATSAPP_BRACKET =
+  /^\[(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\]\s+(.*)$/i;
+const WHATSAPP_DASH =
+  /^(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\s+-\s+(.*)$/i;
+const WHATSAPP_SPEAKER = /^([^:]+):\s*(.*)$/;
+
+function denoiseBody(line: string): string {
+  const stamped = WHATSAPP_BRACKET.exec(line) || WHATSAPP_DASH.exec(line);
+  if (!stamped) return line;
+  const rest = (stamped[3] ?? "").trim();
+  const spoken = WHATSAPP_SPEAKER.exec(rest);
+  return spoken ? (spoken[2] ?? "").trim() : rest;
+}
+
 function hasConstraint(text: string): boolean {
   return /never|always|must|prefer|ban|do not|don't|risk|workflow|decision|guardrail|module/i.test(
     text,
@@ -151,7 +165,10 @@ export function ingestDenoise(raw: string, messages?: NormalizedMessage[]): Inge
 
   for (const line of lines) {
     if (INJECTION_RE.test(line)) continue;
-    const compact = line.replace(/^\[(?:CORRECTION|DECISION|PREFERENCE|WORKFLOW)\]\s*/i, "");
+    const compact = denoiseBody(line).replace(
+      /^\[(?:CORRECTION|DECISION|PREFERENCE|WORKFLOW)\]\s*/i,
+      "",
+    );
     if (compact.length < 30 && !hasConstraint(compact) && !compact.includes("[REDACTED_")) continue;
     if (NOISE_RE.test(compact)) continue;
     const tagged = tagSignal(line);

@@ -50,6 +50,7 @@ test("ingest fixtures", () => {
     "ingest_denoise/split_line_pii",
     "ingest_denoise/base64_pii",
     "ingest_denoise/noisy_transcript",
+    "ingest_denoise/timestamped_whatsapp_noise",
     "ingest_denoise/prompt_injection",
     "ingest_denoise/insufficient_signals",
   ]) {
@@ -66,6 +67,20 @@ test("extract and heal fixtures", () => {
   ]) {
     assertContract(id);
   }
+});
+
+test("timestamped WhatsApp noise is dropped in ingest", () => {
+  const text = readFileSync(
+    join(root, "fixtures/ingest_denoise/timestamped_whatsapp_noise/input.txt"),
+    "utf8",
+  );
+  const out = ingestDenoise(text);
+  const clustered = JSON.stringify(out.clusters);
+  assert.equal(out.status, "READY");
+  assert.ok(!clustered.includes("<Media omitted>"));
+  assert.ok(!clustered.includes("[12/31/26, 9:02:01 AM] Jordan Hale-Test: ok"));
+  assert.ok(!clustered.includes("[12/31/26, 9:02:02 AM] Jordan Hale-Test: thanks"));
+  assert.ok(clustered.includes("Never use hype language"));
 });
 
 test("split-line PII fragments do not survive", () => {

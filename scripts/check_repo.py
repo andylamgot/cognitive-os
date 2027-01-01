@@ -27,6 +27,7 @@ REQUIRED_FIXTURES = (
     "ingest_denoise/split_line_pii",
     "ingest_denoise/base64_pii",
     "ingest_denoise/noisy_transcript",
+    "ingest_denoise/timestamped_whatsapp_noise",
     "ingest_denoise/prompt_injection",
     "ingest_denoise/insufficient_signals",
     "extract_phase_1/from_ready_clusters",

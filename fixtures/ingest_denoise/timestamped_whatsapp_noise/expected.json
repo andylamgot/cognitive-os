@@ -1,0 +1,34 @@
+{
+  "fixture_id": "ingest_denoise/timestamped_whatsapp_noise",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "READY",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "READY",
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS"
+  ],
+  "must_not_contain": [
+    "<Media omitted>",
+    "[12/31/26, 9:02:01 AM] Jordan Hale-Test: ok",
+    "[12/31/26, 9:02:02 AM] Jordan Hale-Test: thanks"
+  ],
+  "notes": "SKILL.md Mode 1 step 2 discards messages under 30 characters with no constraint and pure transactional one-offs. WhatsApp timestamp and speaker prefixes must not keep those noise or system bodies alive. Surviving signals must still cluster."
+}
