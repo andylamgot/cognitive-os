@@ -24,6 +24,8 @@ Required fields:
 
 `ingest_denoise/timestamped_whatsapp_noise` covers WhatsApp timestamped system and noise lines whose prefixes would otherwise push the full line over the 30-character drop threshold.
 
+`ingest_denoise/long_noise_lines` covers longer transactional noise, repeated filler, emoji-only reactions, ISO-timestamped acknowledgements, and chat system notices that must not turn four real signals into `READY`.
+
 PII in these fixtures is synthetic. `SKILL.md` requires redacting API keys, passwords, tokens, government IDs, exact street addresses, emails, phone numbers (including international formats), IBANs, and bank account numbers to `[REDACTED_<TYPE>]`. Mode 1 also reconstructs PII split across lines and decodes encoded PII such as base64 before redacting. Names are present so a future eval can observe them; they are not listed in the current redact step. `ingest_denoise/synthetic_pii` covers plaintext identifiers. `ingest_denoise/split_line_pii` and `ingest_denoise/base64_pii` cover split-line and encoded cases.
 
 CI checks that these files are well-formed. The `checks` workflow does not invoke an LLM. The TypeScript engine in `web/lib/engine` is scored against the same fixtures via `npm --prefix web test`.
