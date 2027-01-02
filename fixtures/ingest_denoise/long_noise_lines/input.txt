@@ -1,0 +1,11 @@
+Never use hype language in generated modules. Prefer tables over long prose.
+We decided to keep always-on modules under 400 words and load the rest on demand.
+When evidence is missing, insert a missing-evidence tag and do not invent facts.
+Active work is a TypeScript agent toolkit for small businesses. Guardrails outrank persona tone.
+lol lol lol lol lol lol lol lol lol lol
+[2026-12-31, 09:02:01] Jordan Hale-Test: ok
+[2026-12-31, 09:02:01] Jordan Hale-Test: thanks
+on my way there now, see you soon
+voice message omitted because the clip is short
+👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍
+Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.

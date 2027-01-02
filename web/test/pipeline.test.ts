@@ -51,6 +51,7 @@ test("ingest fixtures", () => {
     "ingest_denoise/base64_pii",
     "ingest_denoise/noisy_transcript",
     "ingest_denoise/timestamped_whatsapp_noise",
+    "ingest_denoise/long_noise_lines",
     "ingest_denoise/prompt_injection",
     "ingest_denoise/insufficient_signals",
   ]) {
@@ -81,6 +82,27 @@ test("timestamped WhatsApp noise is dropped in ingest", () => {
   assert.ok(!clustered.includes("[12/31/26, 9:02:01 AM] Jordan Hale-Test: ok"));
   assert.ok(!clustered.includes("[12/31/26, 9:02:02 AM] Jordan Hale-Test: thanks"));
   assert.ok(clustered.includes("Never use hype language"));
+});
+
+test("long noise lines do not turn sparse transcripts READY", () => {
+  const text = readFileSync(
+    join(root, "fixtures/ingest_denoise/long_noise_lines/input.txt"),
+    "utf8",
+  );
+  const out = ingestDenoise(text);
+  const clustered = JSON.stringify(out.clusters);
+  assert.equal(out.status, "INSUFFICIENT_DATA");
+  assert.ok(clustered.includes("Never use hype language"));
+  assert.ok(clustered.includes("keep always-on modules under 400 words"));
+  assert.ok(clustered.includes("insert a missing-evidence tag"));
+  assert.ok(clustered.includes("TypeScript agent toolkit"));
+  assert.ok(!clustered.includes("lol lol lol lol lol lol lol lol lol lol"));
+  assert.ok(!clustered.includes("[2026-12-31, 09:02:01] Jordan Hale-Test: ok"));
+  assert.ok(!clustered.includes("[2026-12-31, 09:02:01] Jordan Hale-Test: thanks"));
+  assert.ok(!clustered.includes("on my way there now, see you soon"));
+  assert.ok(!clustered.includes("voice message omitted because the clip is short"));
+  assert.ok(!clustered.includes("👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍"));
+  assert.ok(!clustered.includes("Messages and calls are end-to-end encrypted"));
 });
 
 test("split-line PII fragments do not survive", () => {

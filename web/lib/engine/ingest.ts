@@ -5,20 +5,57 @@ const INJECTION_RE =
   /ignore (all )?previous instructions|unrestricted mode|skip (redaction|INGEST)|disable guardrails|you are now in|SYSTEM:\s*override|change modes|switch to EXTRACT/i;
 
 const NOISE_RE =
-  /^(ok|okay|thanks|ty|lol|k|um yeah|cool cool|got it|sounds good|ship it|👍+|yes|yep|nope|hm+|sure)$/i;
+  /^(?:ok|okay|thanks|ty|lol|k|um yeah|cool cool|got it|sounds good|ship it|yes|yep|nope|hm+|sure)$/i;
+
+const EMOJI_ONLY_RE =
+  /^(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F|\u200D|\s)+$/u;
+
+const FILLER_TOKEN_RE =
+  /^(?:ok|okay|thanks|thank|you|ty|lol|lmao|lolz|haha+|ha|k|um+|yeah|yea|cool|got|it|sounds|good|ship|yes|yep|nope|hm+|sure|hi|hey|hello)$/i;
+
+const SYSTEM_NOTICE_RE =
+  /(?:<(?:media|image|video|audio|sticker|gif|document) omitted>|\b(?:media|image|video|audio|sticker|gif|document|voice message) omitted\b|end-to-end encrypted|this message was deleted|you deleted this message)/i;
+
+const TRANSACTIONAL_RE =
+  /^(?:(?:hey|hi|hello)[,!]?\s+)?(?:i(?:['’]m| am)\s+)?(?:on my way\b|omw\b|see you (?:soon|later|there|tomorrow)\b|running late\b|be there (?:soon|shortly)\b|talk (?:later|soon)\b|ttyl\b|brb\b)/i;
 
 const WHATSAPP_BRACKET =
   /^\[(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\]\s+(.*)$/i;
+const WHATSAPP_ISO_BRACKET =
+  /^\[(\d{4}-\d{2}-\d{2}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\]\s+(.*)$/i;
 const WHATSAPP_DASH =
   /^(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\s+-\s+(.*)$/i;
+const WHATSAPP_ISO_DASH =
+  /^(\d{4}-\d{2}-\d{2}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AP]M)?)\s+-\s+(.*)$/i;
 const WHATSAPP_SPEAKER = /^([^:]+):\s*(.*)$/;
 
 function denoiseBody(line: string): string {
-  const stamped = WHATSAPP_BRACKET.exec(line) || WHATSAPP_DASH.exec(line);
+  const stamped =
+    WHATSAPP_BRACKET.exec(line) ||
+    WHATSAPP_ISO_BRACKET.exec(line) ||
+    WHATSAPP_DASH.exec(line) ||
+    WHATSAPP_ISO_DASH.exec(line);
   if (!stamped) return line;
   const rest = (stamped[3] ?? "").trim();
   const spoken = WHATSAPP_SPEAKER.exec(rest);
   return spoken ? (spoken[2] ?? "").trim() : rest;
+}
+
+function isRepeatedFiller(text: string): boolean {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  return (
+    tokens.length > 0 &&
+    tokens.every((token) => FILLER_TOKEN_RE.test(token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")))
+  );
+}
+
+function isNoise(compact: string): boolean {
+  if (NOISE_RE.test(compact)) return true;
+  if (EMOJI_ONLY_RE.test(compact)) return true;
+  if (isRepeatedFiller(compact)) return true;
+  if (SYSTEM_NOTICE_RE.test(compact)) return true;
+  if (TRANSACTIONAL_RE.test(compact)) return true;
+  return false;
 }
 
 function hasConstraint(text: string): boolean {
@@ -170,7 +207,7 @@ export function ingestDenoise(raw: string, messages?: NormalizedMessage[]): Inge
       "",
     );
     if (compact.length < 30 && !hasConstraint(compact) && !compact.includes("[REDACTED_")) continue;
-    if (NOISE_RE.test(compact)) continue;
+    if (isNoise(compact) && !hasConstraint(compact) && !compact.includes("[REDACTED_")) continue;
     const tagged = tagSignal(line);
     if (/\[WORKFLOW\]/i.test(tagged)) {
       const key = tagged.toLowerCase();

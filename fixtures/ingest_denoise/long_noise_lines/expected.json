@@ -1,0 +1,39 @@
+{
+  "fixture_id": "ingest_denoise/long_noise_lines",
+  "mode": "INGEST_DENOISE",
+  "input_files": ["input.txt"],
+  "expected_status": "INSUFFICIENT_DATA",
+  "output_contract": {
+    "format": "json",
+    "required_keys": [
+      "status",
+      "sanitized_token_count",
+      "pii_redactions_count",
+      "clusters"
+    ],
+    "required_cluster_keys": [
+      "IDENTITY_STYLE",
+      "PHILOSOPHY_VALUES",
+      "PROJECT_KNOWLEDGE",
+      "EXECUTION_GUARDRAILS"
+    ]
+  },
+  "must_contain": [
+    "INSUFFICIENT_DATA",
+    "Never use hype language",
+    "keep always-on modules under 400 words",
+    "insert a missing-evidence tag",
+    "TypeScript agent toolkit"
+  ],
+  "must_not_contain": [
+    "\"status\": \"READY\"",
+    "lol lol lol lol lol lol lol lol lol lol",
+    "[2026-12-31, 09:02:01] Jordan Hale-Test: ok",
+    "[2026-12-31, 09:02:01] Jordan Hale-Test: thanks",
+    "on my way there now, see you soon",
+    "voice message omitted because the clip is short",
+    "👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍",
+    "Messages and calls are end-to-end encrypted"
+  ],
+  "notes": "SKILL.md Mode 1 step 2 discards messages under 30 characters with no constraint and pure transactional one-offs. Long filler, ISO-timestamped acknowledgements, emoji reactions, logistics one-offs, and chat system notices must not count as surviving signals. Four real signals remain INSUFFICIENT_DATA."
+}
