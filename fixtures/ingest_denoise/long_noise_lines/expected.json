@@ -20,10 +20,10 @@
   },
   "must_contain": [
     "INSUFFICIENT_DATA",
-    "Never use hype language",
-    "keep always-on modules under 400 words",
-    "insert a missing-evidence tag",
-    "TypeScript agent toolkit"
+    "IDENTITY_STYLE",
+    "PHILOSOPHY_VALUES",
+    "PROJECT_KNOWLEDGE",
+    "EXECUTION_GUARDRAILS"
   ],
   "must_not_contain": [
     "\"status\": \"READY\"",
